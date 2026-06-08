@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茅理翔 · 人生时间线 · 六大梦 · 多角度选题库</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Noto Serif SC","STSong","SimSun",serif;background:#f8f5f0;color:#2c2416;line-height:1.8;}
+
+  /* Hero */
+  .hero{background:linear-gradient(175deg,#15100c 0%,#342418 40%,#543a28 100%);color:#f0e4d0;text-align:center;padding:70px 32px 60px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 85%,rgba(180,140,80,.28) 0%,transparent 70%);}
+  .hero h1{position:relative;font-size:3.6em;font-weight:700;letter-spacing:.1em;margin-bottom:6px;text-shadow:0 2px 14px rgba(0,0,0,.4);}
+  .hero .sub{position:relative;font-size:1.2em;font-weight:300;opacity:.85;letter-spacing:.14em;}
+  .hero .tags{position:relative;margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .hero .tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:5px 18px;font-size:.85em;letter-spacing:.06em;}
+
+  /* Legend */
+  .legend{max-width:900px;margin:30px auto 0;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:.82em;color:#6b5b48;}
+  .legend-item{display:flex;align-items:center;gap:6px;}
+  .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .legend-dot.k{background:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.2);}
+  .legend-dot.m{background:#8e6b3e;}
+  .legend-dot.n{background:#a09080;}
+  .legend-star{color:#c0392b;font-size:1.1em;}
+
+  /* Container */
+  .timeline-wrap{max-width:1100px;margin:0 auto;padding:48px 28px 80px;position:relative;}
+
+  /* Phase */
+  .phase-head{text-align:center;margin:50px 0 14px;}
+  .phase-head:first-child{margin-top:8px;}
+  .phase-label{display:inline-block;padding:7px 28px;border-radius:30px;font-size:.78em;letter-spacing:.12em;font-weight:700;}
+  .phase-label.p1{background:#f0e6d8;color:#8b6914;}
+  .phase-label.p2{background:#e8f0e8;color:#3b6b3b;}
+  .phase-label.p3{background:#e8eef8;color:#3b5b8b;}
+  .phase-label.p4{background:#f8e8e0;color:#a05030;}
+  .phase-label.p5{background:#f0e0f0;color:#703070;}
+  .phase-label.p6{background:#e0e8e8;color:#306060;}
+  .phase-title{display:block;font-size:1.45em;font-weight:700;margin-top:6px;color:#2c2416;}
+
+  /* Node */
+  .node{position:relative;display:flex;align-items:flex-start;margin:20px 0;}
+  .node.left{flex-direction:row;}
+  .node.right{flex-direction:row-reverse;}
+  .node::before{content:'';position:absolute;left:50%;top:0;bottom:-20px;width:2px;background:linear-gradient(to bottom,#c4a87c 60%,#e0d4c0 100%);}
+  .node-dot{position:absolute;left:50%;top:18px;width:16px;height:16px;border-radius:50%;background:#a09080;border:3px solid #f8f5f0;transform:translateX(-50%);z-index:2;transition:all .25s;}
+  .node-dot.major{background:#8e6b3e;width:20px;height:20px;border-width:4px;}
+  .node-dot.key{background:#c0392b;width:24px;height:24px;border-width:5px;box-shadow:0 0 0 5px rgba(192,57,43,.16);}
+
+  /* Card */
+  .node-card{width:460px;background:#fff;border-radius:11px;box-shadow:0 2px 14px rgba(0,0,0,.05),0 1px 3px rgba(0,0,0,.03);padding:20px 22px 12px;transition:box-shadow .25s,transform .25s;}
+  .node-card:hover{box-shadow:0 4px 22px rgba(0,0,0,.09);transform:translateY(-2px);}
+  .node.left .node-card{margin-left:calc(50% + 36px);}
+  .node.right .node-card{margin-right:calc(50% + 36px);}
+  .card-year{display:inline-block;padding:2px 12px;border-radius:4px;font-size:.74em;font-weight:700;letter-spacing:.04em;margin-bottom:8px;}
+  .cy-p1{background:#f7f0e0;color:#8b6914;}
+  .cy-p2{background:#e8f0e0;color:#3b6b3b;}
+  .cy-p3{background:#e0eaf7;color:#3b5b8b;}
+  .cy-p4{background:#fbe8db;color:#a05030;}
+  .cy-p5{background:#f5e0f5;color:#703070;}
+  .cy-p6{background:#dce8e8;color:#306060;}
+  .card-title{font-size:1.1em;font-weight:700;color:#1a1410;margin-bottom:6px;line-height:1.35;}
+  .card-title .star{color:#c0392b;margin-right:3px;font-size:.85em;}
+  .card-body{font-size:.88em;color:#4a3f32;line-height:1.72;}
+  .card-body .hl{color:#c0392b;font-weight:600;}
+  .card-body .quote{display:block;margin-top:9px;padding:8px 12px;background:#fdf8f3;border-left:3px solid #c4a87c;font-style:italic;color:#5a4a38;font-size:.9em;}
+  .card-kw{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+  .card-kw .pill{padding:2px 9px;border-radius:20px;font-size:.7em;background:#f0ebe0;color:#6b5b48;}
+  .card-kw .pill.hot{background:#fff0e8;color:#c0392b;font-weight:600;}
+
+  /* ── Angle Toggle ── */
+  .angle-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 16px;background:linear-gradient(135deg,#2c2416,#4a3828);color:#f0e4d0;border:none;border-radius:24px;cursor:pointer;font-family:inherit;font-size:.78em;font-weight:600;letter-spacing:.04em;transition:all .2s;}
+  .angle-toggle:hover{background:linear-gradient(135deg,#4a3828,#6b4d32);transform:translateY(-1px);}
+  .angle-toggle .arrow{font-size:.7em;transition:transform .3s;}
+  .angle-toggle.open .arrow{transform:rotate(90deg);}
+
+  /* ── Angle Section ── */
+  .angle-section{display:none;margin-top:12px;border-top:1px dashed #e0d4c0;padding-top:10px;}
+  .angle-section.open{display:block;}
+  .angle-card{background:#fdfaf6;border:1px solid #ece3d4;border-radius:8px;padding:10px 14px;margin-bottom:8px;transition:all .2s;}
+  .angle-card:hover{border-color:#c4a87c;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+  .angle-card .angle-header{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+  .angle-type{display:inline-block;padding:2px 8px;border-radius:3px;font-size:.65em;font-weight:700;letter-spacing:.05em;white-space:nowrap;}
+  .angle-type.t-ganwu{background:#fff0e8;color:#c0392b;}
+  .angle-type.t-guandian{background:#e8f0f8;color:#2b5b8b;}
+  .angle-type.t-tongdian{background:#ffe8e8;color:#8b2b2b;}
+  .angle-type.t-fangfa{background:#e8f8e8;color:#2b6b2b;}
+  .angle-type.t-qinggan{background:#fff8e8;color:#8b6b2b;}
+  .angle-type.t-rensheng{background:#f0e8f8;color:#5b2b8b;}
+  .angle-type.t-jiaoyu{background:#e8f8f0;color:#2b6b4b;}
+  .angle-type.t-shangye{background:#f8f0e8;color:#8b5b2b;}
+  .angle-title{font-weight:700;font-size:.88em;color:#1a1410;}
+  .angle-desc{font-size:.8em;color:#5a4a38;line-height:1.55;margin-top:4px;}
+
+  /* Dream Bridge */
+  .dream-bridge{position:relative;margin:36px 0 16px;text-align:center;}
+  .dream-bridge::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,#c4a87c 0,#c4a87c 6px,transparent 6px,transparent 14px);}
+  .dream-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 26px;border-radius:30px;background:linear-gradient(135deg,#c0392b,#8b1a1a);color:#fff;font-weight:700;letter-spacing:.06em;font-size:.92em;position:relative;z-index:2;box-shadow:0 3px 14px rgba(192,57,43,.28);}
+
+  /* Video Section */
+  .video-section{max-width:1100px;margin:0 auto 40px;padding:0 28px;}
+  .video-section h2{text-align:center;font-size:1.8em;color:#2c2416;margin:50px 0 8px;}
+  .video-section .h2sub{text-align:center;color:#8a7a64;font-size:.9em;margin-bottom:28px;}
+  .topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+  .topic-card{background:#fff;border-radius:10px;padding:18px 18px 14px;box-shadow:0 1px 8px rgba(0,0,0,.04);border-top:3px solid;transition:transform .2s;}
+  .topic-card:hover{transform:translateY(-3px);}
+  .topic-card.tc1{border-top-color:#c0392b;}
+  .topic-card.tc2{border-top-color:#8e6b3e;}
+  .topic-card.tc3{border-top-color:#3b5b8b;}
+  .topic-card.tc4{border-top-color:#a05030;}
+  .topic-card.tc5{border-top-color:#703070;}
+  .topic-card.tc6{border-top-color:#306060;}
+  .topic-card .tc-cat{font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .topic-card.tc1 .tc-cat{color:#c0392b;}
+  .topic-card.tc2 .tc-cat{color:#8e6b3e;}
+  .topic-card.tc3 .tc-cat{color:#3b5b8b;}
+  .topic-card.tc4 .tc-cat{color:#a05030;}
+  .topic-card.tc5 .tc-cat{color:#703070;}
+  .topic-card.tc6 .tc-cat{color:#306060;}
+  .topic-card h3{font-size:1em;font-weight:700;margin-bottom:4px;line-height:1.4;}
+  .topic-card p{font-size:.82em;color:#5a4a38;line-height:1.55;}
+  .topic-card .tc-stars{font-size:.72em;color:#c0392b;margin-top:6px;}
+
+  /* Footer */
+  .footer-bar{text-align:center;padding:40px 20px;background:#1a1410;color:#8a7a64;font-size:.82em;line-height:1.8;}
+
+  /* Responsive */
+  @media(max-width:960px){
+    .hero h1{font-size:2em;}
+    .node.left,.node.right{flex-direction:column;align-items:center;}
+    .node::before{left:16px;}
+    .node-dot{left:16px;transform:translateX(0);}
+    .node.left .node-card,.node.right .node-card{margin:0 0 0 40px;width:calc(100% - 56px);}
+    .node-card{width:calc(100% - 56px);}
+  }
+
+  /* Print */
+  @media print{
+    .angle-toggle{display:none;}
+    .angle-section{display:block!important;}
+    body{background:#fff;}
+    .node::before{background:#ccc!important;}
+  }
+
+.angle-card{cursor:pointer;position:relative;}
+.angle-card .angle-expand{float:right;font-size:.68em;color:#a09080;transition:transform .3s;margin-left:auto;white-space:nowrap;padding:2px 6px;}
+.angle-card.open .angle-expand{transform:rotate(180deg);}
+.angle-detail{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #ece3d4;}
+.angle-card.open .angle-detail{display:block;}
+.vp-block{margin-bottom:10px;}
+.vp-label{font-size:.72em;font-weight:700;color:#8e6b3e;letter-spacing:.06em;margin-bottom:6px;padding-left:2px;}
+.vp-card{background:#fff9f2;border:1px solid #f0e4d0;border-radius:6px;padding:10px 12px;margin-bottom:6px;font-size:.82em;color:#3a3020;line-height:1.7;position:relative;}
+.vp-card::before{content:"\201C";position:absolute;top:2px;left:6px;font-size:1.6em;color:#c4a87c;opacity:.3;font-family:Georgia,serif;}
+.vp-text{padding-left:14px;}
+.ref-block{margin-top:6px;}
+.ref-label{font-size:.72em;font-weight:700;color:#3b5b8b;letter-spacing:.06em;margin-bottom:6px;padding-left:2px;}
+.ref-item{font-size:.78em;color:#5a4a38;padding:4px 0 4px 16px;position:relative;line-height:1.5;}
+.ref-item::before{content:"\25B8";position:absolute;left:2px;color:#a09080;font-size:.7em;}
+
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'05f7c679a07b4f3cb065ed3f3c7350ea'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <h1>茅 理 翔</h1>
+  <div class="sub">人生时间线 · 六大梦 · 多角度选题库</div>
+  <div class="tags">
+    <span class="tag">1941 · 慈溪长河</span>
+    <span class="tag">世界点火枪大王</span>
+    <span class="tag">方太集团创始人</span>
+    <span class="tag">家业长青校长</span>
+    <span class="tag">三次创业 · 六大梦</span>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot k"></span><span class="legend-star">★</span> 重点故事</div>
+    <div class="legend-item"><span class="legend-dot m"></span> 重要节点</div>
+    <div class="legend-item"><span class="legend-dot n"></span> 人生片段</div>
+    <div class="legend-item" style="margin-left:8px;">📋 每个故事可展开选题角度</div>
+  </div>
+</div>
+
+<!-- ═══════════ TIMELINE ═══════════ -->
+<div class="timeline-wrap">
+
+<!-- ═══ 第一章：苦难童年 ═══ -->
+<div class="phase-head">
+  <span class="phase-label p1">第一章</span>
+  <span class="phase-title">苦难童年 · 争气梦的种子（1941—1958）</span>
+</div>
+
+<!-- 节点：出生 -->
+<div class="node left">
+  <div class="node-dot"></div>
+  <div class="node-card">
+    <span class="card-year cy-p1">1941年</span>
+    <div class="card-title">出生在慈溪长河贫苦农家</div>
+    <div class="card-body">
+      茅理翔出生在浙江慈溪长河镇。家里"上无片瓦、下无寸土"，父亲经常失业，母亲到处做手工裁缝贴补家用。兄弟姊妹五个，<span class="hl">从未吃过一顿香喷喷的白米饭</span>。母亲常说，生他那年还为租房搬了两次家。父亲只念过三年小学，但为人正直、勤劳。
+    </div>
+    <div class="card-kw"><span class="pill">贫苦出身</span><span class="pill">母亲坚韧</span><span class="pill">慈溪长河</span><span class="pill">父亲正直</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">从"上无片瓦"到百亿企业——什么叫"无中生有"？</span></div><div class="angle-desc">从出生那天就没住过安稳的房子，到后来创办百亿方太。用茅老的出身与今天的成就做对比，讲"起点低不代表终点低"，适合打鸡血、励志向口播。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">父母给不了你财富，但可以给你一样东西——品格</span></div><div class="angle-desc">父亲只念过三年小学但为人正直，母亲没上过学但坚韧无比。贫苦家庭教会茅理翔的不是知识，而是品格。直击"寒门难出贵子"的社会焦虑。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：150斤谷子 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p1">1949年 · 8岁</span>
+    <div class="card-title"><span class="star">★</span>150斤谷子——争气梦的起点</div>
+    <div class="card-body">
+      8岁的茅理翔和小伙伴玩耍时不小心把对方撞倒，额头出血，缝了十二针。<span class="hl">茅家赔了150斤谷子</span>——对穷得不能再穷的茅家是天文数字。母亲狠狠打了他一顿，然后抱着他痛哭："<span class="hl">阿翔啊，你以后一定要为茅家争气啊！</span>"
+      <span class="quote">"争气"这两个字陪伴了我一生。</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">争气梦</span><span class="pill">母亲眼泪</span><span class="pill">人生原点</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-jiaoyu">教育启示</span><span class="angle-title">当孩子犯错时，你是打骂还是种下一颗种子？</span></div><div class="angle-desc">现代家长面对孩子犯错，要么溺爱不管、要么暴力惩罚。茅母打完孩子后抱着痛哭说了一句"要争气"——这150斤谷子买来的不是一顿打，是一颗改变命运的种子。适合亲子教育类口播。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">是什么支撑我走了80多年？就两个字——争气</span></div><div class="angle-desc">从8岁到83岁，"争气"贯穿一生。用这两个字串联六个梦的故事线，讲述内在驱动力对人生的决定性作用。金句："我争的不是别人的认可，是争自己这口气。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">现在的孩子不缺150斤谷子，缺的是一种"争气"</span></div><div class="angle-desc">物质丰富的年代，孩子们什么都有了，反而失去了"非争不可"的劲头。用茅老8岁的故事对比今天的"躺平""佛系"，引发代际讨论。适合引发互动评论。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：母亲一针一线 -->
+<div class="node left">
+  <div class="node-dot"></div>
+  <div class="node-card">
+    <span class="card-year cy-p1">童年</span>
+    <div class="card-title">母亲的一针一线——十指缠满胶布</div>
+    <div class="card-body">
+      父亲去世后，母亲一个人靠做针线活拉扯几个孩子。白天黑夜地缝，<span class="hl">十个手指全是针眼，缠满了胶布</span>。小理翔看在眼里，疼在心里。母亲没上过一天学，但她的坚韧成为茅理翔一生最大的财富。
+    </div>
+    <div class="card-kw"><span class="pill">母亲影响</span><span class="pill">坚韧基因</span><span class="pill">至亲之爱</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">那双手，缠满胶布，我却从未见她哭过</span></div><div class="angle-desc">母亲十指全是针眼、缠满胶布依然日夜缝补。茅老提起母亲总是哽咽。适合走心路线，用"母亲的手"这个意象打动观众，致敬所有在底层坚韧活着的中国母亲。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">创业者骨子里的坚韧，往往来自母亲的背影</span></div><div class="angle-desc">茅理翔的坚韧从哪里来？不是商学院教的，是小时候看母亲缝衣服的背影学来的。探讨"创业者的底层代码从何而来"，引发企业家群体共鸣。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">"丧偶式育儿"——我的母亲一个人撑起五个孩子</span></div><div class="angle-desc">父亲去世后母亲独自抚养五个孩子。对比当下热议的"丧偶式育儿"，用茅老的真实童年引发讨论：一个伟大的母亲可以改变几代人的命运。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：15岁立志 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p1">1955年 · 15岁</span>
+    <div class="card-title">青春萌芽——立志实业报国 · 吴锦堂的启示</div>
+    <div class="card-body">
+      考入慈溪东山中学。在故乡的传说中，听到了吴锦堂（清末实业家）的故事，<span class="hl">"实业报国"的种子在心中萌芽</span>。后来他在演讲中说："15岁，我立下了第二个梦——振兴家乡经济梦。"
+    </div>
+    <div class="card-kw"><span class="pill">实业报国</span><span class="pill">吴锦堂</span><span class="pill">东山中学</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-jiaoyu">教育启示</span><span class="angle-title">少年立志有多重要？我15岁听到了吴锦堂的故事</span></div><div class="angle-desc">一个15岁少年的"偶像"不是明星网红，而是清末实业家吴锦堂。探讨"榜样教育"对孩子一生的影响。适合家长群体，告诉父母：你给孩子什么榜样，孩子就立什么志向。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"实业报国"不是口号——是我15岁就信的真理</span></div><div class="angle-desc">在今天"挣快钱"的时代重提"实业报国"。茅老用一生证明：少年时代的信念，会成为终身的行动指南。金句："你15岁相信什么，你一辈子就会做什么。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">现在的孩子15岁在追星，我15岁在追梦——代际差距在哪里？</span></div><div class="angle-desc">正面碰撞"饭圈文化""奶头乐"等青少年现象。不做说教，而是用故事让年轻人自己对比：一个15岁立下实业报国梦想的人，后来成了百亿企业家。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 第二章：青春抗争 ═══ -->
+<div class="phase-head">
+  <span class="phase-label p2">第二章</span>
+  <span class="phase-title">青春抗争 · 与命运掰手腕（1958—1965）</span>
+</div>
+
+<!-- 节点：两次瘫痪 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p2">1958—1962</span>
+    <div class="card-title"><span class="star">★</span>两次瘫痪——在黑暗中自学中医针灸</div>
+    <div class="card-body">
+      1958年考入慈溪中学，高二突患类风湿性关节炎（乡下叫"鹤膝风"），<span class="hl">全身关节剧痛，瘫痪在床</span>。爸爸送到绍兴二院住院三个月，花光积蓄还背了债。更残酷的是，病情反复发作，<span class="hl">第二次更加严重，将近一年不能下地</span>。
+      <br><br>但他在床上没有浪费光阴——一边读《钢铁是怎样炼成的》坚定信念，一边读《中医学概论》<span class="hl">自学针灸，在自己身上扎针做实验</span>。同时自学高中课程、读马克思主义哲学。
+      <span class="quote">"别人在走路，我只能爬。但爬也要爬到终点。"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">两次瘫痪</span><span class="pill">自学中医</span><span class="pill">钢铁意志</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">当你躺在床上动不了，你能做什么？我的答案是自学针灸</span></div><div class="angle-desc">瘫痪在床三年，不是等死，是把自己当实验品学针灸。适合所有"觉得被困住"的人——身体被困住了，但头脑是自由的。金句："身体可以瘫痪，精神不可以。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">"躺平"不是选项——我在床上躺了三年，反而站起来了</span></div><div class="angle-desc">直接对话当下"躺平"文化——不是否定年轻人的压力，而是用亲身经历证明：真正的"躺"不是选择，而是你被命运按在地上时，选择怎么"起来"。极具冲击力的话题。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">改变我命运的两本书——一本炼意志，一本学本事</span></div><div class="angle-desc">《钢铁是怎样炼成的》→坚定信念；《中医学概论》→学到真本事。读书改变了茅理翔的命运，怎么读的？在病床上，一个字一个字啃出来的。适合"读书改变命运"选题。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">病痛陪了我60年——我学会的不是战胜它，而是和它做朋友</span></div><div class="angle-desc">从高二类风湿到老年几乎失明，病痛从未离开茅理翔。但他没被打垮，反而学会了共处。适合健康话题、中年危机话题："你遇到的困难跟茅老比，算什么？"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：民办教师 -->
+<div class="node right">
+  <div class="node-dot"></div>
+  <div class="node-card">
+    <span class="card-year cy-p2">1960年</span>
+    <div class="card-title">到天元中学做民办教师</div>
+    <div class="card-body">
+      病稍好转后，为还清家里欠的债，到天元中学当民办教师。<span class="hl">这是他人生的第一份职业</span>。一边教书一边继续与病魔抗争——"六大身份"的起点：教师。
+    </div>
+    <div class="card-kw"><span class="pill">第一份职业</span><span class="pill">教师</span><span class="pill">还债</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">18岁教书还债——人生第一份职业教会我的事</span></div><div class="angle-desc">刚能下地就去教书，为了还钱不是为理想。但恰恰是这段经历，教会了茅理翔"传递知识"的快乐。后来做校长、讲千堂课都有这份初心。适合年轻人职业观话题。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">一个人的"六大身份"：教师→会计→供销→厂长→董事长→校长</span></div><div class="angle-desc">茅老常说自己是"六大身份"，第一个就是教师。探讨一个人一生中身份转变的价值：每一段经历都不是浪费，都会在未来某个时刻帮到你。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：含着止痛片 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p2">1963年 · 22岁</span>
+    <div class="card-title"><span class="star">★</span>含着止痛片走向社会</div>
+    <div class="card-body">
+      病情好转但关节依然剧痛。22岁的茅理翔做了一个决定：<span class="hl">嘴里含着止痛片，一步一步走出家门走向社会</span>。后来几十年，他一直在跟类风湿搏斗，止痛片成了常备之物。
+      <span class="quote">"如果当年我选择继续躺下去，就没有后来的方太。"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">走向社会</span><span class="pill">止痛片</span><span class="pill">命运转折</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">什么是企业家精神？嘴里含着止痛片，一步一步走出去</span></div><div class="angle-desc">茅老对企业家精神的定义：为了实现梦想，无惧艰险、百折不挠所产生的不可抗拒的意志力。用"含止痛片走出去"这个极具画面感的行为做定义，比任何理论都有说服力。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">当你觉得工作太难——22岁的我做了一个决定</span></div><div class="angle-desc">面向职场年轻人：你抱怨加班累、通勤远、老板凶的时候，想想一个22岁的年轻人，关节剧痛含止痛片走进社会。不是比惨，是告诉你——再难的决定，做了就不会后悔。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">人生最重要的不是条件有多好，而是在最坏的时候做了什么选择</span></div><div class="angle-desc">如果茅理翔22岁选择继续躺着，就没有后来的方太。探讨"关键抉择"：人生中真正决定你命运的不是起点，是在最低谷时的那个选择。金句："选择比条件重要一万倍。"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 第三章：十年磨剑 ═══ -->
+<div class="phase-head">
+  <span class="phase-label p3">第三章</span>
+  <span class="phase-title">十年磨一剑 · 会计到供销（1965—1985）</span>
+</div>
+
+<!-- 节点：十年会计 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p3">1965—1975</span>
+    <div class="card-title">十年会计——白天做账，晚上教夜校</div>
+    <div class="card-body">
+      进入长河公社综合性厂当会计。白天管账，晚上到夜校教书。<span class="hl">十年会计生涯练就了过硬财务功底</span>——后来创业时现金流管控、成本核算、按月发工资的诚信文化都根源于此。
+    </div>
+    <div class="card-kw"><span class="pill">十年会计</span><span class="pill">财务功底</span><span class="pill">夜校教学</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">从会计到百亿企业创始人——财务功底有多重要？</span></div><div class="angle-desc">为什么方太能36年按月发工资？为什么能穿越三次危机？茅老说十年会计生涯是根基。面向创业者讲：不懂财务的老板，企业做不大也活不长。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">白天做账晚上教书——"双轨人生"的底层逻辑</span></div><div class="angle-desc">十年白+黑，管账+教学两不误。探讨"复合能力"的价值：会计让他懂钱，教书让他懂人。后来做企业、搞传承教育，都在这个时候种下了根。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">真正的"慢功夫"——用十年学会管钱，后来一辈子不愁钱</span></div><div class="angle-desc">反"速成"心态——十年做一个会计，换来一生财务自由的能力。用茅老的例子告诉年轻人：那些看起来最慢的路，往往最快到达终点。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：父亲关牛棚 -->
+<div class="node left">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p3">1972年</span>
+    <div class="card-title">父亲关进牛棚，家里两次被抄</div>
+    <div class="card-body">
+      特殊年代，父亲被关进牛棚，家里两次被抄。<span class="hl">茅理翔四处奔走为父亲跑平反</span>。这段经历锻炼了他的韧性，也让他对"家"的理解更加深刻。
+    </div>
+    <div class="card-kw"><span class="pill">父亲平反</span><span class="pill">韧性磨炼</span><span class="pill">特殊年代</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">父亲被关进牛棚的那一年，我学会了什么叫"不认命"</span></div><div class="angle-desc">那个特殊的年代，一个年轻人四处奔走为父亲平反。这段经历让茅理翔明白：人可以被关起来，但骨气关不住。适合讲述"在逆境中守住底线"的故事。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">你对"家"的理解是什么？——我花了60年才想明白</span></div><div class="angle-desc">从父亲被关到太太下海救夫，再到全家创业，"家"贯穿茅理翔的一生。用这段经历引出对"家文化"的理解——为什么后来方太的文化核心是"家"？</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：结婚 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p3">1974年</span>
+    <div class="card-title">二塘相会——与张招娣终成眷属</div>
+    <div class="card-body">
+      茅理翔与张招娣（后来成为他一生最重要的伴侣和事业伙伴）结婚。张招娣原为针织厂副厂长，<span class="hl">后来在茅理翔创业最危难时下海救夫</span>，晚年又成为他失明后的"天眼"。
+    </div>
+    <div class="card-kw"><span class="pill">结婚</span><span class="pill">张招娣</span><span class="pill">终身伴侣</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">什么样的女人值得男人用一生去感谢？</span></div><div class="angle-desc">从针纺厂副厂长到"救夫下海"再到"天眼"，张招娣一生陪伴茅理翔走过了所有至暗时刻。适合情人节、母亲节等情感节点，打动女性观众。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">每一个成功男人背后都有一个伟大的女人——这句话是真的</span></div><div class="angle-desc">茅理翔的太太不仅是"背后的人"，三次危机她都冲到第一线。打破"成功男人背后的女人"的刻板印象，重新定义"伴侣合伙人"——她不是背后，是并肩。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：十年供销五子登科 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p3">1975—1985</span>
+    <div class="card-title"><span class="star">★</span>十年供销——"五子登科"</div>
+    <div class="card-body">
+      从会计转岗做供销员，走遍大江南北。他总结供销员是"五子登科"：<br>
+      <span class="hl">跳上火车像耗子，走到对方单位像孙子，<br>回到旅馆像耗子，回到家里像公子，<br>算算账目像傻子。</span><br><br>
+      最惨的一次：爬上飞驰的货车被列车员推下来，摔得浑身是血，爬起来继续赶路。
+      <span class="quote">"没有这十年供销，就没有后来做企业的胆识和格局。"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">五子登科</span><span class="pill">十年供销</span><span class="pill">跑遍全国</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">80年代的"996"——跳火车、当孙子、像傻子</span></div><div class="angle-desc">用"五子登科"对比今天年轻人抱怨996，幽默中带着重量。不是为996辩护，而是让年轻人感受：那个年代没有劳动法、没有双休，但有人拼了命才让我们有了今天。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">我做了十年销售，悟出一个道理——做生意就是做人</span></div><div class="angle-desc">从供销员做到世界第一，茅老用十年跑业务的经历总结：所有生意最后都是人与人的关系。适合销售从业者、创业者，讲"长期主义"和"信任建立"。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">爬火车被推下摔得浑身是血——爬起来继续赶路</span></div><div class="angle-desc">这段故事极具画面感，适合做高情绪张力的口播。不只是讲苦，而是讲"被推倒之后怎么办"——茅老的答案是：擦擦血，继续跑。没有十年供销的"脸皮厚"，就没有后来的企业家。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">真正的胆识不是天生的——是被"五子登科"磨出来的</span></div><div class="angle-desc">探讨"胆识"怎么来——不是看书看来的，是十年跑了全国在火车上、旅馆里、客户面前被磨出来的。金句："胆识是磨出来的，不是想出来的。"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：定触簧片第一桶金 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p3">供销途中</span>
+    <div class="card-title"><span class="star">★</span>定触簧片——第一桶金的秘密</div>
+    <div class="card-body">
+      从上海去北京的火车上，偶遇无锡无线电七厂的供销员，得知他们在为"定触簧片"发愁——全国只有上海一家工厂生产，供不应求。<br>
+      <span class="hl">茅理翔当即决定中途下车，折返上海</span>。软磨硬泡要到10个样品，跑到金陵无线电厂签下订单，再追到上海第一铜带厂求材料——跟到供销科长家里，用宁波年糕打动老乡。<br>
+      最后这个小小的铜片<span class="hl">被茅理翔独家垄断，成为慈溪无线电九厂的发家产品。</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">第一桶金</span><span class="pill">定触簧片</span><span class="pill">钉子精神</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">商机从哪里来？火车上聊出来的第一桶金</span></div><div class="angle-desc">茅老说"我对供销员特别敏感，就像现在对创二代特别敏感一样"。讲述"敏感度"对商业的价值——为什么有人看到机会，有人视而不见？因为心里有没有那根"弦"。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">"钉子精神"——跟到供销科长家里用宁波年糕打动他</span></div><div class="angle-desc">中途下车→求样品→追到科长家→用年糕打动老乡→独家垄断。完整还原"钉子精神"：钻进去、钉下去。适合做执行力方法论选题，点燃创业者斗志。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">信息差才是最大的财富——从火车偶遇到独家垄断</span></div><div class="angle-desc">全国只有一家生产定触簧片的信息，被茅理翔无意中捕捉。不是讲投机取巧，而是讲"信息敏感度+执行力=财富"的商业底层逻辑。金句："你的耳朵就是你的摇钱树。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">宁波年糕的智慧——生意场上最厉害的不是价格，是感情</span></div><div class="angle-desc">茅理翔打动供销科长的最后武器是宁波年糕——不是回扣、不是送礼，是老乡情的共鸣。探讨中国式商业的人情智慧："硬的东西要靠硬的打通，但软的东西才真正通心。"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 第四章：第一次创业 ═══ -->
+<div class="phase-head">
+  <span class="phase-label p4">第四章</span>
+  <span class="phase-title">第一次创业 · 世界点火枪大王（1985—1995）</span>
+</div>
+
+<!-- 节点：创办无线电九厂 -->
+<div class="node left">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1985年 · 45岁</span>
+    <div class="card-title">创办慈溪无线电九厂</div>
+    <div class="card-body">
+      45岁，放弃铁饭碗，创办慈溪无线电九厂。此前他发了一个愿：<span class="hl">创办茅氏集团，为振兴民族工业奉献茅家的力量</span>。从定触簧片开始，开启了他的第一次创业。
+    </div>
+    <div class="card-kw"><span class="pill">下海创业</span><span class="pill">茅氏集团梦</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">45岁还敢创业——现在的年轻人30岁就说自己老了</span></div><div class="angle-desc">今天35岁就被称为"职场高龄"，而茅理翔45岁放弃铁饭碗下海。用这个对比破除"年龄焦虑"：你的45岁不是终点，可以是起点。金句："什么年龄就该做什么事？我不信这个邪。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"茅氏集团"——一个供销员内心的宏愿</span></div><div class="angle-desc">创业第一天就敢喊出"创办茅氏集团，振兴民族工业"。探讨"愿景"对创业的价值：不是画大饼，而是给自己一个无论多难都不放弃的理由。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：第一次危机 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1986年</span>
+    <div class="card-title"><span class="star">★</span>第一次危机——六个月停工，工人哭的哭走的走</div>
+    <div class="card-body">
+      创业第二年，国家宏观调控，<span class="hl">六个月停工，工资发不出来</span>。工人们哭的哭、走的走、吵的吵，连他亲手培养的<span class="hl">副厂长和技术员都走了</span>。"做厂长最痛苦的一天到了。"有人劝他回家搞小作坊，他说："<span class="hl">我在8年前发过愿要创办茅氏集团，发生危机就当逃兵？不！</span>"
+      <br><br>太太张招娣从针织厂副厂长的位置下海来救他——她主内，他跑外。<span class="hl">跑出去找新产品，两次车祸差点丧命，医院叫他住院，他擦干血迹含着止痛片继续跑。</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">第一次危机</span><span class="pill">工人离散</span><span class="pill">太太下海</span><span class="pill">两次车祸</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">做厂长最痛苦的一天——副厂长和技术员都跑了，你怎么办？</span></div><div class="angle-desc">还原创业至暗时刻：六个月停工→工人走光→副厂长跑了→最信任的人也走了。面向创业者讲"至暗时刻怎么熬过去"——茅老的答案不是鸡汤，是"因为8年前发过愿我不能走"。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">当我最困难的时候，太太辞职来救我</span></div><div class="angle-desc">张招娣从针织厂副厂长下海救夫，这是夫妻情感的极致表达。适合女性观众，讲"真正的好女人"——不是锦上添花，而是雪中送炭。金句："最苦的时候，她来了。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">两次车祸擦干血迹继续跑——什么是创业者的"傻子精神"？</span></div><div class="angle-desc">医院叫他住院，他擦干血迹含着止痛片继续跑业务。这个细节比任何创业鸡汤都有力量。探讨"创业者为什么是傻子"——因为聪明人早就撤退了。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">为什么现在很多人创业一年就放弃？因为他们没有"发过愿"</span></div><div class="angle-desc">茅老在8年前就发过创办茅氏集团的愿，所以最困难时当逃兵是对不起自己。对比当下"轻创业""快变现"文化——缺乏愿景的创业，一有风吹草动就散了。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：点火器诞生 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1986年</span>
+    <div class="card-title"><span class="star">★</span>点火器诞生——中国第一支脉冲点火器</div>
+    <div class="card-body">
+      凭着火车上偶然得到的信息，跑到北京电子技术研究所找到王工程师——刚从日本回来，带回脉冲点火器技术。当时中国灶具都靠火柴点火。<br>
+      研发一个月后出样品，他背着三十几个样品<span class="hl">到北京煤气公司推销</span>。对方嫌6元太贵，他直接跑到小区<span class="hl">一家一家给住户免费安装试用</span>，拿到用户推荐书再回去谈——最终签下第一笔5000个订单。<br>
+      紧接着拿下天津1万个、上海2万个订单。<span class="hl">当年开发、当年投产、当年获利20万</span>，荣获浙江省名优特新金鹰奖。
+    </div>
+    <div class="card-kw"><span class="pill hot">点火器诞生</span><span class="pill">用户验证</span><span class="pill">20万利润</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">中国第一支脉冲点火器——从火柴到脉冲的跨越</span></div><div class="angle-desc">当时全中国做饭都用火柴，茅理翔从日本技术公司那里嗅到了变革。讲"技术嗅觉"和"前瞻性"——真正的创新者不是发明东西，是把已有技术用到没人用过的地方。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">不要先卖产品，先免费安装试用——30年前我就这么干</span></div><div class="angle-desc">北京煤气公司嫌6元太贵→直接到小区给住户免费安装→拿用户推荐书反攻。这是SaaS时代"PLG"（产品驱动增长）的原始版本。适合产品经理、创业者学习。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">当年开发、当年投产、当年获利20万——速度才是小企业的武器</span></div><div class="angle-desc">从研发到盈利不到一年。探讨"小企业凭什么打大企业"——不是靠钱多、不是靠人多，是靠快。茅老说："小企业不快要死，快才有活路。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">用户证言比销售话术管用一万倍——拿到用户推荐书再回去谈</span></div><div class="angle-desc">茅理翔推销点火器的核心策略：不是自己说产品好，而是让用户写了推荐书拿着去谈。这是"口碑营销"的原始智慧，适用任何行业。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：金鹰杯 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1986年</span>
+    <div class="card-title">金鹰杯文艺大奖赛——草根文化的诞生</div>
+    <div class="card-body">
+      第一次危机度过那年春节，举办了第一届文艺大奖赛。100多号员工自编自导自演自唱，他和太太也上台唱跳。<span class="hl">当晚他失眠了，暗暗下了两个决心</span>：<br>
+      ① 做厂长一天，要像国有企业一样按月发工资——诞生了<span class="hl">茅家诚信文化</span>，36年如一日<br>
+      ② 每年春节前搞文艺大奖赛——飞翔十年"金鹰杯"，方太29年"方太杯"，至今延续<br>
+      冲制车间主任范旦良装台时被三角铁划破头缝了几针，包扎后坚决上台演"伤员学生代表"，成为经典。
+    </div>
+    <div class="card-kw"><span class="pill">金鹰杯</span><span class="pill">诚信文化</span><span class="pill">职工文化</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">一个草根厂的"春晚"——为什么坚持了38年？</span></div><div class="angle-desc">从1986年第一届金鹰杯到今天的方太杯，38年不间断。探讨"企业文化"不是墙上贴的标语，是每年春节大家都期待的那台晚会。车间主任头被划破缝针仍上台的画面尤其动人。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">按月发工资——简单到不能再简单的诚信文化</span></div><div class="angle-desc">"做厂长一天，就要像国有企业一样按月发工资"。36年如一日，就是这么简单一句话。探讨"诚信"不需要花里胡哨的制度，就是老老实实、说到做到。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">现在的公司年会花几十万，比得上38年前一台草根晚会吗？</span></div><div class="angle-desc">对比今天很多公司把年会做成"秀"——豪华场地、明星表演、员工觉得无聊。而38年前茅理翔和太太自己上台唱跳，工人发自内心地热闹。引发对企业文化本质的反思。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：广交会摆地摊 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1989年</span>
+    <div class="card-title"><span class="star">★</span>广交会摆地摊——最传奇的逆袭</div>
+    <div class="card-body">
+      把点火器改成点火枪，想到广交会推销。但<span class="hl">民营企业没有摊位、没有进馆证</span>。<br>
+      混进馆内后站在别人摊位里，半天没人问。他突然想起<span class="hl">茅台酒在巴拿马博览会被打碎后香气四溢的典故</span>——拿出两把点火枪"啪啪啪""哒哒哒"，大喊"Hello Gas lighter！"<br>
+      老外全涌过来，保卫科没收点火枪罚款300块。第二天他<span class="hl">直接在大门口摆地摊</span>，一位马来西亚华人当场签下1.8万美金合同。从此<span class="hl">每届广交会必去，早上最早、晚上最晚</span>，抓住每一分钟。
+      <span class="quote">"广交会门口那个摆地摊的人，后来成了世界点火枪大王。"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">广交会</span><span class="pill hot">摆地摊</span><span class="pill">茅台典故</span><span class="pill">第一份外贸合同</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">没有摊位？学茅台——把产品"打碎"让别人闻到</span></div><div class="angle-desc">没有展位→混进场馆→借鉴茅台典故→啪啪哒哒吸引老外。这个创意背后是"注意力经济"的原始版本：没资源你就制造声响。适合讲低成本营销、破局思维。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">被罚款300元之后——我在大门口摆地摊，签下1.8万美金</span></div><div class="angle-desc">被没收产品、被罚款，换别人可能灰溜溜走了。茅理翔第二天直接在大门口摆地摊。讲"被拒绝后怎么办"——不是找关系、不是走捷径，而是在你能到的最远的地方继续干。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">早上最早、晚上最晚——广交会十年如一日的秘诀</span></div><div class="angle-desc">从第一届广交会开始，茅理翔每届必去，永远是最早到最晚走的那个。揭秘"笨办法"才是最好的办法：不需要聪明才智，只需要比别人多待一分钟。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">1.8万美金——一个小镇企业家的国际化第一课</span></div><div class="angle-desc">从广交会摆地摊到迪拜博览会买回自己产品，茅理翔的国际视野是一步步走出来的。适合讲"中国制造出海"的先行者故事，激励中小制造企业走出去。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：世界点火枪大王 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1989—1993</span>
+    <div class="card-title">世界点火枪大王——全球占有率超50%</div>
+    <div class="card-body">
+      从广交会门口起步，飞翔集团迅速壮大。鼎盛时期<span class="hl">全球市场占有率超过50%</span>，年产数千万支，远销60多个国家。茅理翔实现人生第一次辉煌，"世界点火枪大王"名号实至名归。
+    </div>
+    <div class="card-kw"><span class="pill">全球第一</span><span class="pill">飞翔集团</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">从摆地摊到世界第一——我只用了四年</span></div><div class="angle-desc">1989年在广交会门口摆地摊，1993年全球占有率超50%。极速增长的故事揭示了一个规律：找到对的渠道+对的产品，小企业也能横扫全球。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">做到世界第一了，然后呢？——成功才是最大的陷阱</span></div><div class="angle-desc">世界点火枪大王→慈溪冒出几十家模仿者→价格战→利润归零。做到世界第一不是终点而是新的危机的开始。适合所有"小有成就"的人反思：你的护城河在哪里？</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">飞翔集团为什么做不大？——单一产品的天花板</span></div><div class="angle-desc">点火枪做到全球第一却陷入了"大而不强"的困境。探讨产品单一化的风险：当你的产品只有价格这一个维度时，天花板就到了。方太后来的专业化、高端化转变正是以此为鉴。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：迪拜奇遇 -->
+<div class="node left">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">迪拜博览会</span>
+    <div class="card-title">迪拜奇遇——买回自己的产品、发现新产品</div>
+    <div class="card-body">
+      参加迪拜国际五金博览会，点火枪卖完了还有人要买。他跑到当地五金店，发现店里卖的点火枪<span class="hl">竟然就是自己出口的</span>——他卖1美金，店里卖4美金。买回两箱继续卖。同时发现旁边的<span class="hl">挂钩产品利润很高</span>，买样品回来开模生产，签下好几个货柜订单。从此养成了"参展必淘新品"的习惯，先后开发了皮蛋切割器、磨刀器、金鱼缸、水族箱、龙凤锁等数十种小产品。
+    </div>
+    <div class="card-kw"><span class="pill">迪拜</span><span class="pill">挂钩</span><span class="pill">多样化小产品</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">在迪拜商场买回自己的产品——1美金→4美金的启示</span></div><div class="angle-desc">自己出口的点火枪只卖1美金，到了迪拜商店卖4美金。这个发现让茅理翔第一次意识到：价值链中利润最大的一段不在制造端。适合讲"中国制造的利润困境"——为什么我们做了最多的活，赚了最少的钱？</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">参展必淘新品——我开发出几十种小产品的秘密</span></div><div class="angle-desc">从挂钩到皮蛋切割器、磨刀器、金鱼缸……茅理翔的多元化产品线全是"逛"出来的。讲"好奇心驱动的商业"——最好的产品idea不在办公室，在市场里、在展会上、在别人的货架上。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">买别人的产品回来仿——这不是丢人的事</span></div><div class="angle-desc">茅理翔坦言很多小产品是看到国外的样品买回来开模的。在尊重知识产权前提下，探讨"逆向工程"和"模仿式创新"在制造型企业早期阶段的合理性——方太后来走出模仿、做出原创，才是完整路径。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：第二次危机 女儿女婿下海 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1992年</span>
+    <div class="card-title"><span class="star">★</span>第二次危机——外协厂变竞争对手</div>
+    <div class="card-body">
+      外协厂变成了自己的竞争对手，<span class="hl">几乎抢走了一半的生意</span>。茅理翔让<span class="hl">女儿女婿结婚第三天下海</span>来救他——丢掉医院和银行的铁饭碗，办起塑料加工厂，把所有模具开好，断掉外协厂的合作，第二次危机渡过。
+    </div>
+    <div class="card-kw"><span class="pill">外协反叛</span><span class="pill">女儿女婿下海</span><span class="pill">结婚第三天</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">女儿女婿结婚第三天，我就让她们下海了</span></div><div class="angle-desc">丢掉医院和银行的铁饭碗，结婚才三天就被爸爸叫来救厂。这不是一个故事，是家族企业的真实。讲"家族传承"的另一面——不是只传好处，也传压力和责任。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">外协厂变成竞争对手——"把命交给别人"是最大的风险</span></div><div class="angle-desc">外协厂掌握技术和渠道后自立门户抢生意。探讨"供应链管理"的底层逻辑：核心能力必须握在自己手里。适合制造业企业家，讲"内制化"的必要性。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：第三次危机 价格战 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p4">1993—1994</span>
+    <div class="card-title"><span class="star">★</span>第三次危机——价格战：1.2美金跌到0.3</div>
+    <div class="card-body">
+      慈溪一下子冒出<span class="hl">几十家模仿者</span>，广交会几百个摊位都有点火枪。疯狂价格战，<span class="hl">单价从1.2美元跌到0.3美元</span>，利润几乎为零。800个员工等着吃饭，茅理翔意识到：靠低价竞争死路一条。<span class="hl">必须二次创业，必须转型。</span>
+      <span class="quote">"有人劝我：你是个大傻瓜，危难中把家人一个个都拉下海。我说，假如没有这样的傻子精神，能有今天的方太吗？"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">价格战</span><span class="pill hot">傻子精神</span><span class="pill">必须转型</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">从1.2美金到0.3美金——价格战的终局是什么？</span></div><div class="angle-desc">慈溪几十家模仿者→几百个摊位都在卖→价格崩盘。完整还原中国制造的价格战困境：当一个行业门槛太低，唯一的出路不是降本，而是跳出这个行业。金句："价格战的终点不是赢，是所有人都死。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">800个员工等着吃饭——我是怎么决定转型的？</span></div><div class="angle-desc">不是理想驱动转型，是800张嘴逼着你转型。讲"生存倒逼转型"——最好的转型时机不是"想转"，而是"不得不转"。适合当下遇到困境的企业家群体。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"傻子精神"——三次危机，把家人一个一个拉下海</span></div><div class="angle-desc">第一次：太太下海；第二次：女儿女婿结婚第三天下海；第三次：儿子放弃博士回来。金句："别人聪明人分散风险，我是把所有鸡蛋放在一个篮子里。假如没有这样的傻子精神，能有今天的方太吗？"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">你为什么不敢转型？——我55岁从零开始，你怕什么？</span></div><div class="angle-desc">55岁、价格战打到几乎亏损、800人等着吃饭——就在这个处境，茅理翔决定二次创业。对话今天"有想法没行动的转型犹豫者"：你的条件比我55岁时好一万倍，你怕什么？</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="dream-bridge"><div class="dream-badge">🔥 争气梦 → 振兴家乡经济梦 → 茅氏集团梦</div></div>
+
+<!-- ═══ 第五章：二次创业 方太诞生 ═══ -->
+<div class="phase-head">
+  <span class="phase-label p5">第五章</span>
+  <span class="phase-title">第二次创业 · 方太诞生（1995—2006）</span>
+</div>
+
+<!-- 节点：儿子回来 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p5">1995年初</span>
+    <div class="card-title"><span class="star">★</span>"你回来吧，我们一起做一件大事"</div>
+    <div class="card-body">
+      茅忠群，上海交大研究生毕业，已拿到上海户口和优厚工作，正准备赴美读博。茅理翔给儿子打电话："<span class="hl">你回来吧，我们一起做一件大事。</span>"茅忠群放弃上海的一切，回到慈溪。父子俩开始长达数月的市场调研，<span class="hl">最终选定了抽油烟机</span>——一个被洋品牌忽略的中国厨房痛点。
+    </div>
+    <div class="card-kw"><span class="pill hot">父子联手</span><span class="pill">放弃上海</span><span class="pill">战略选择</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">"你回来吧"——我用了20年才明白父亲那句话的分量</span></div><div class="angle-desc">从茅忠群的视角或茅理翔的视角讲述这个决定——放弃上海户口、博士机会、大城市生活，回来和父亲一起做一个"可能失败"的事。适合父与子话题，击中两代人的情感。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">从点火枪到油烟机——凭什么敢跨界？</span></div><div class="angle-desc">从轻工小产品跨界到家电整机，跨度巨大。讲"转型不是乱转"——茅忠群做了数月详细调研才选题。探讨"战略选择"的底层逻辑：做你懂的、做市场缺的、做别人没做好的。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">放弃上海回小镇——今天的985毕业生，你愿意吗？</span></div><div class="angle-desc">茅忠群交大硕士→上海户口→放弃赴美读博→回到慈溪小镇。直接碰撞当下"逃离北上广vs留在大城市"的热点话题。用真实选择引发思考：什么是"做大事"？</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">为什么选油烟机？——被洋品牌忽略的中国厨房痛点</span></div><div class="angle-desc">当时市场全是照搬欧美的欧式油烟机，不适合中国爆炒。讲"本土化创新"的切入点：洋品牌不care的痛点，就是你最好的机会。金句："最好的赛道不是最热的，是最痛的。"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：三次危机全家下海 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p5">1995—1996</span>
+    <div class="card-title"><span class="star">★</span>三次危机，全家下海——"傻子精神"</div>
+    <div class="card-body">
+      二次创业并非一帆风顺。舆论纷纷、人心惶惶——"56岁半老头子和一个乳臭未干的学生？"<br>
+      茅理翔带领全体党员干部到<span class="hl">四明山烈士墓前宣誓、上党课</span>。回来后群情高昂，从此每年七月一日坚持至今，形成<span class="hl">方太党建文化</span>。<br>
+      在烈士墓前，父子共同发愿：<span class="hl">创立中国厨电行业的高端领导品牌、高端民族品牌。</span>
+      <span class="quote">"有人笑我是大傻瓜，把家人一个一个拉下海。假如没有这样的傻子精神，能有今天的方太吗？"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">四明山宣誓</span><span class="pill">党建文化</span><span class="pill">高端品牌梦</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">56岁半老头子和一个乳臭未干的学生——凭什么做高端品牌？</span></div><div class="angle-desc">还原二次创业初期被质疑的场景。讲"凭什么"——凭什么你敢做？凭的是决心、凭的是父子联手、凭的是对市场的洞察。给所有"不被看好"的创业者打气。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">四明山烈士墓前宣誓——党建文化是怎么炼成的</span></div><div class="angle-desc">质疑声中，茅理翔没有开动员会，而是把团队带到烈士墓前宣誓。讲"仪式感"在组织建设中的力量：真正的信念不是靠口号建立的，是在让你起鸡皮疙瘩的地方种下的。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">从"怕丢人"到"一起扛"——一个家族企业的凝聚力密码</span></div><div class="angle-desc">茅理翔说家里每个人下海起初都是"怕丢人"——太太怕邻居说闲话，儿子怕同学议论。但最终都来了。讲"一家人为什么能扛到一块去"——因为逃无可逃，只能一起向前。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：方太品牌诞生 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p5">1996年1月18日</span>
+    <div class="card-title">方太品牌诞生——高端定位</div>
+    <div class="card-body">
+      "方太"这个名字来自香港美食节目主持人方太（方任利莎）——一个让全国人民感到亲切、温暖的名字。茅忠群出高价买下品牌名。<br>
+      品牌三大定位确立：<span class="hl">专业化、高端化、精品化</span>，28年如一日。
+    </div>
+    <div class="card-kw"><span class="pill">方太</span><span class="pill">品牌名由来</span><span class="pill">三大定位</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">"方太"名字的由来——我儿子买了一个名字</span></div><div class="angle-desc">从香港美食主持人到中国高端厨电品牌，品牌命名背后的商业智慧：好名字=好联想+好传播。讲"品牌资产"的起点——一个名字就是最早的广告。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">28年如一日——三大定位的力量</span></div><div class="angle-desc">专业化、高端化、精品化，三个定位28年没变。讲"战略定力"——为什么很多企业做不大？不是不够聪明，是不够"死心眼"。方太的答案是：想清楚就不要换了。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">茅忠群亲笔写"捍卫"——三品合一的品牌信仰</span></div><div class="angle-desc">人品·企品·产品，"三品合一"。茅忠群亲手在墙上写下"捍卫"二字。讲品牌不是设计出来的，是信出来的——当团队对品牌有信仰时，品牌就有了灵魂。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：蹲灶台 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p5">1996年</span>
+    <div class="card-title"><span class="star">★</span>蹲在灶台边——为中国厨房造油烟机</div>
+    <div class="card-body">
+      当时市场全是照搬欧美的欧式油烟机，不适合中国爆炒。茅忠群带队<span class="hl">走访数百个中国家庭厨房，蹲在灶台边观察炒菜时油烟的走向</span>。最终研发出中国第一款深型抽油烟机，一投入市场就<span class="hl">连续刮起四股方太旋风</span>。此后每年拿出销售收入5%用于研发新品。
+    </div>
+    <div class="card-kw"><span class="pill hot">产品创新</span><span class="pill">中国厨房</span><span class="pill">四股旋风</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">蹲在灶台边看油烟往哪飘——用户洞察的本质</span></div><div class="angle-desc">走访数百个厨房、蹲在灶台边看油烟走向。不是问卷调查、不是焦点小组，而是"把自己变成用户"。讲"第一性原理"：最好的产品灵感不在报告里，在真实的场景中。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-shangye">商业智慧</span><span class="angle-title">凭什么能连续刮起四股方太旋风？——每年5%收入投入研发</span></div><div class="angle-desc">A型机→Q型机→T型机→集成烹饪中心，每一代都是现象级产品。讲"研发投入"的复利效应：前三年打基础，第五年开始爆发，十年后壁垒高不可攀。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">为什么要为中国厨房造油烟机？——欧式的不行，我们就自己来</span></div><div class="angle-desc">欧美油烟机根本吸不了中国爆炒的油烟。讲"本土创新"——不是看不起外国货，而是外国货没考虑中国人的需求。金句："适合中国人的东西，只有中国人自己做得出来。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">一个中学老师（茅忠群的专业）凭什么能设计出爆款油烟机？</span></div><div class="angle-desc">茅忠群学的是电子工程，不是厨电。但他用"工程师思维+用户视角"做到了行业第一。讲"跨界思维"：专业不是限制，真正限制你的是不肯下"笨功夫"。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：五大创新 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p5">1996—2005</span>
+    <div class="card-title">五大创新——成就方太核心竞争力</div>
+    <div class="card-body">
+      茅理翔和茅忠群以<span class="hl">五大创新</span>打造方太：<br>
+      ① 产品创新——从A型机到集成烹饪中心<br>
+      ② 品牌创新——三品合一（人品·企品·产品）<br>
+      ③ 营销创新——从一个人到一万个"孙悟空"<br>
+      ④ 管理创新——家族人→经理人→制度化→团队化<br>
+      ⑤ 文化创新——"中学明道、西学优术、中西合璧、以道御术"
+    </div>
+    <div class="card-kw"><span class="pill">五大创新</span><span class="pill">三品合一</span><span class="pill">中西合璧</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">"中西合璧，以道御术"——方太的管理哲学是怎么来的？</span></div><div class="angle-desc">中学明道、西学优术、中西合璧、以道御术——16字方太文化。讲"中国式管理"的可能性：既不是完全西化也不是回到传统，而是找到最适合中国企业的第三条路。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">从家族人到经理人——管理四段论的底层逻辑</span></div><div class="angle-desc">家族人管理→经理人管理→制度化→团队化，茅理翔亲身走过的管理进化之路。讲"家族企业如何蜕变成现代企业"——不是去家族化，而是超越家族。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：方太成为行业第一 -->
+<div class="node left">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p5">2006年</span>
+    <div class="card-title">方太成为行业公认第一品牌 · 超越洋品牌</div>
+    <div class="card-body">
+      仅仅十年，方太超越所有洋品牌，<span class="hl">成为行业销量第一</span>并至今连续领跑。从"世界点火枪大王"到"中国高端厨电领导者"，茅理翔完成了品牌梦。
+    </div>
+    <div class="card-kw"><span class="pill">行业第一</span><span class="pill">超越洋品牌</span><span class="pill">品牌梦实现</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">凭什么中国品牌能超越洋品牌？——方太的10年逆袭</span></div><div class="angle-desc">从0到超越西门子、老板等所有品牌只用10年。讲"中国品牌的突围之路"——不是靠低价、不是靠政策，是靠"比洋品牌更懂中国人"。适合民族品牌话题。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">做了世界第一后我放权了——"大胆交坚决交彻底交"</span></div><div class="angle-desc">方太做到第一的同时，茅理翔完成了交接班。不是被动放权，是主动交棒。讲"功成身退"的智慧——真正的成功不是你做了多少，是你走之后企业还能继续强大。</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="dream-bridge"><div class="dream-badge">⚡ 品牌梦 → 传承梦 → 家业长青梦</div></div>
+
+<!-- ═══ 第六章：第三次创业 ═══ -->
+<div class="phase-head">
+  <span class="phase-label p6">第六章</span>
+  <span class="phase-title">第三次创业 · 家业长青（2006—至今）</span>
+</div>
+
+<!-- 节点：带帮看 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2002—2005</span>
+    <div class="card-title"><span class="star">★</span>"带三年，帮三年，看三年"——中国式传承</div>
+    <div class="card-body">
+      茅理翔独创家族企业传承方法论：<br>
+      <span class="hl">带三年</span>——手把手教；<span class="hl">帮三年</span>——在旁辅助；<span class="hl">看三年</span>——完全放手只观察。<br>
+      2004年底完成交接班，他遵守"大胆交、坚决交、彻底交"的承诺，<span class="hl">方太的事彻底不管</span>。这套方法论后来被写入哈佛商学院案例。
+    </div>
+    <div class="card-kw"><span class="pill hot">带帮看</span><span class="pill">哈佛案例</span><span class="pill">彻底交权</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">"带三年帮三年看三年"——中国式交接班的教科书级案例</span></div><div class="angle-desc">300万家族企业面临传承，成功率仅30%。茅理翔九年的交接班计划为什么成功？讲"带帮看"每一步的关键动作——不是感情用事，是系统设计。适合企业家群体深度学习。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"大胆交坚决交彻底交"——退休的正确姿势</span></div><div class="angle-desc">很多老板交权后又忍不住插手，茅理翔说"方太的事彻底不管"。讲"放手的勇气"——为什么最难的不是创业，是放手？金句："真正的传承，是你走以后企业还能自己跑。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">30%的成功率——200万家族企业将在传承中倒下？</span></div><div class="angle-desc">全球规律：一代到二代成功传承率只有30%。中国近300万家族企业未来15年面临交接班。用数据冲击引发关注——你是那30%还是那70%？</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">哈佛为什么要研究我的传承故事？——因为全世界都缺中国答案</span></div><div class="angle-desc">方太的交接班被写进哈佛案例。讲"中国智慧走向世界"——不是只有西方管理理论才值得学，中国式传承同样值得写进教科书。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：第三次创业 家业长青学校 ★ -->
+<div class="node left">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2006年 · 66岁</span>
+    <div class="card-title"><span class="star">★</span>第三次创业——创办家业长青接班人学校</div>
+    <div class="card-body">
+      交接班完成，有人劝他享受人生。他说："<span class="hl">我的细胞里、血液里只有两个字：创业，创业就是幸福，创业就是快乐！</span>"<br>
+      他研究了全球家族企业传承规律——<span class="hl">一代到二代成功传承率只有30%</span>，意味着上百万家民企将在传承中淘汰。于是毅然创办家业长青接班人学校，立下两个愿：<br>
+      ① 帮助千万家庭实现百年传承梦想<br>
+      ② <span class="hl">在学校里不拿工资、不拿讲课费</span>，完全做晚年善事
+    </div>
+    <div class="card-kw"><span class="pill hot">三次创业</span><span class="pill">家业长青</span><span class="pill">不拿工资</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">66岁从零开始——"创业就是幸福，创业就是快乐"</span></div><div class="angle-desc">交接班完成，本可以享受人生，66岁却开始第三次创业。讲"终身创业"的生命观——不是闲不下来，是"我的细胞里只有创业二字"。给所有"退休焦虑"的人另一种答案。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">不拿工资不拿讲课费——我做的是晚年善事</span></div><div class="angle-desc">茅理翔在学校一分钱不拿，完全是公益。讲"企业家社会责任感"——最高的境界不是捐钱，是用晚年全部精力去帮别人。适合传递正能量。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">100万家企业将在传承中消失——为什么我要办这个学校？</span></div><div class="angle-desc">茅理翔看到传承率只有30%的数据后，不是写文章呼吁，而是直接办学校。讲"发现问题就解决问题"的行动派精神——你看到的社会问题，就是你的社会责任。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">一天排2家，排到年底——从厂长到校长的转型之路</span></div><div class="angle-desc">从一天接待1家排到2家，从讲课到一对一咨询，茅理翔把传承教育做成了系统。讲"手艺人的专业精神"——做什么像什么，做一件做到极致。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：创二代 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2009年</span>
+    <div class="card-title"><span class="star">★</span>"创二代"——一字之改改变社会偏见</div>
+    <div class="card-body">
+      2007—2008年，"富二代是坏二代、败二代"的舆论铺天盖地。茅理翔对学员说："<span class="hl">要摘掉'富'的帽子，带上'创'的帽子。</span>"<br>
+      2009年带领学生到天津达沃斯论坛发言："我们绝不做贪图享受的富二代，要做有志气有勇气能够传承父母家业的<span class="hl">创二代</span>！"全场热烈鼓掌。<br>
+      <span class="hl">这一字之改如钱塘江大潮涌向全国</span>，各地纷纷成立创二代联谊会，创二代雄赳赳走向历史舞台。
+    </div>
+    <div class="card-kw"><span class="pill hot">创二代</span><span class="pill">达沃斯</span><span class="pill">一字之改</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"摘富的帽子，戴创的帽子"——一个字的革命</span></div><div class="angle-desc">"富二代"到"创二代"，一字之改从达沃斯传遍全国。讲"命名即命运"——你被叫什么决定了你被怎么期待。适合引发社会讨论、评论区互动。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">富二代真的是坏二代吗？——我为一代企业家和他们的孩子说句公道话</span></div><div class="angle-desc">面对"富二代=败家子"的社会偏见，茅理翔没有回避而是正面回应。讲"标签化"的危害——每个二代都是独立的个体，不是媒体笔下的刻板印象。引发深度讨论。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">一字之改如钱塘江大潮——一个人一句话可以改变一个时代</span></div><div class="angle-desc">茅理翔在达沃斯说出"创二代"三个字后，各地纷纷成立创二代联谊会。讲"语言的力量"——有时候改变世界不需要百万大军，只需要一个人说出对的那句话。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：千堂课 -->
+<div class="node left">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2006—至今</span>
+    <div class="card-title">讲了上千堂课——从"厂长"到"校长"</div>
+    <div class="card-body">
+      看三年期间跑遍<span class="hl">20多个省市、30多所大学，讲了上千堂课</span>。后来各地企业家由政府带队、大学带队、工商联带队到方太听他讲传承。还有一个个家庭带着儿子女儿单独来做一对一咨询——<span class="hl">从一天1家排到一天2家，排到年底</span>。
+    </div>
+    <div class="card-kw"><span class="pill">千堂课</span><span class="pill">一对一咨询</span><span class="pill">校长身份</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">从一天1家排到一天2家——一个82岁老人的日程表</span></div><div class="angle-desc">各地企业家带着子女排队来见茅老做一对一咨询，已经排到年底。讲"被需要"的晚年——不是闲在家里等老，而是被人需要到排不过来。适合展示充实晚年生活。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">20多个省市、30多所大学——为什么要讲1000堂课？</span></div><div class="angle-desc">不是一次性的演讲，是系统性的教育布道。讲"教育不是做生意"——真正的传承教育需要日复一日的耕耘。金句："改变一个人需要一堂课，改变一代人需要一千堂课。"</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：眼盲 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2016年 · 75岁</span>
+    <div class="card-title"><span class="star">★</span>眼睛看不到了——太太就是我的"天眼"</div>
+    <div class="card-body">
+      由于年轻时类风湿病的后遗症，<span class="hl">茅理翔的视力急剧下降近乎失明</span>。这是对他的又一次考验：看不见了，还创吗？"<span class="hl">我还要创，我已经许下了诺言。</span>"<br>
+      每天清晨，太太张招娣拉着他的手一步一步走到学校上课；晚上再拉着他回家。<br>
+      <span class="quote">"年轻时大街上走路不敢手拉手，现在老了手拉着手，你说我们多幸福啊！我是世界上最幸福的人。太太就是我的天眼，我什么都能看到。"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">眼盲</span><span class="pill hot">太太天眼</span><span class="pill">夫妻情深</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">"年轻时不敢牵手，老了天天牵"——最浪漫的爱情，藏在最苦的日子里</span></div><div class="angle-desc">茅理翔说年轻时大街上不好意思牵手，现在老了天天手拉着手上下班。适合情感类爆款，戳中所有经历过风雨的夫妻。金句："我们的浪漫不是年轻时的花前月下，是老了以后的相依为命。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">看不见了还创吗？"我还要创，我已经许下了诺言"</span></div><div class="angle-desc">近乎失明仍在讲课、办学校。讲"诺言的力量"——一旦对人许下诺言，身体可以倒下但心不能。适合激励所有在困难中想要放弃的人。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">太太就是我的天眼——创业者背后那个伟大的女人</span></div><div class="angle-desc">从针织厂副厂长下海救夫，到晚年做"天眼"拉着手上下班。用张招娣的故事致敬所有创业者背后的伴侣。适合女性观众、夫妻档创作者。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"我是世界上最幸福的人"——眼睛看不见了，心里反而亮了</span></div><div class="angle-desc">茅理翔说自己是"世界上最幸福的人"，不是因为物质，是因为有人牵着、有梦做着。讲"幸福"的重新定义——不是你拥有什么，是你被什么支撑着。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：传承十六论 -->
+<div class="node left">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2023年 · 82岁</span>
+    <div class="card-title">《传承十六论》出版——要写成十六本书</div>
+    <div class="card-body">
+      茅理翔出版了《传承十六论》，总结几十年传承实践与理论思考。这本书<span class="hl">是"藏在我内心深处的传承之火烧出来的"</span>。他发现中国传承理论研究远落后于民企发展速度，立下晚年宏愿：<span class="hl">将这十六个论写成十六本书</span>，编成"茅理翔中国式传承理论研究丛书"。
+    </div>
+    <div class="card-kw"><span class="pill">传承十六论</span><span class="pill">十六本书</span><span class="pill">理论研究</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（3个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">76岁出书——"藏在我内心深处的传承之火烧出来的"</span></div><div class="angle-desc">一本书不是写出来的，是几十年心里头的火烧出来的。讲"厚积薄发"——真正的作品不是临时起意，是火候到了自然要喷发。适合创作者、学者、各行业"长期主义者"。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-fangfa">方法论</span><span class="angle-title">一个论写一本书——82岁老人的晚年宏愿</span></div><div class="angle-desc">十六个论要写成十六本书。讲"系统化知识"的价值——不是东一榔头西一棒槌，而是一个体系、一个体系的构建。给做知识付费、写书的人一个参照。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">中国传承理论落后实践——谁来填补这个空白？</span></div><div class="angle-desc">茅理翔发现中国传承理论研究远远落后于民企发展速度，于是自己来。讲"知行合一"——不是等别人研究，是自己把实践总结成理论。适合学术界和产业界对话。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：杭湾书院 -->
+<div class="node right">
+  <div class="node-dot major"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2024年 · 83岁</span>
+    <div class="card-title">杭湾书院——以企业培养企业家的新模式</div>
+    <div class="card-body">
+      茅忠群在杭州湾创办杭湾书院，决心<span class="hl">闯出一条以企业培养企业家的全新路子</span>。用方太集团为基地、中华传统文化为熏陶，以三年集中修炼和学后帮扶，培养德才兼备的未来商业领袖。
+    </div>
+    <div class="card-kw"><span class="pill">杭湾书院</span><span class="pill">茅忠群</span><span class="pill">企业培养企业家</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">用企业培养企业家——这所学校为什么不一样？</span></div><div class="angle-desc">不是MBA、不是EMBA，是以方太为基地、用中华传统文化熏陶。讲"教育创新"——真正培养企业家的不是商学院理论，是在真实的企业里、真实的文化中浸泡。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-qinggan">情感共鸣</span><span class="angle-title">父与子——从方太到杭湾书院，两代人的接力</span></div><div class="angle-desc">父亲办了家业长青学校教传承，儿子办了杭湾书院培养未来领袖。讲"家族使命的进化"——从一己之利到家国天下，两代人完成了一次使命升级。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：自媒体 -->
+<div class="node left">
+  <div class="node-dot"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">2020年代 · 80+岁</span>
+    <div class="card-title">走进自媒体——80多岁做视频号</div>
+    <div class="card-body">
+      耄耋之年仍与时俱进，开通视频号做自媒体，用自己的<span class="hl">人生经验和创业故事</span>影响更多人。账号"创翔薪火"，坚持口述原创，讲述奋斗人生。
+    </div>
+    <div class="card-kw"><span class="pill">自媒体</span><span class="pill">视频号</span><span class="pill">创翔薪火</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（2个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">83岁玩视频号——你跟不上时代的理由是什么？</span></div><div class="angle-desc">茅理翔83岁还在学做自媒体。对话所有"年龄大了学不会"的人——不是学不会，是不想学。金句："我不会因为年纪大就停下，我要让年轻人看到，奋斗是一辈子的事。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">"创翔薪火"——我为什么要在80岁做自媒体？</span></div><div class="angle-desc">不是赶时髦，是用新工具传递老智慧。讲"影响力传承"——你可以退出一线，但你的思想、你的故事可以传播更远。时代在变，但真理不能断代。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 节点：双百梦 ★ -->
+<div class="node right">
+  <div class="node-dot key"></div>
+  <div class="node-card">
+    <span class="card-year cy-p6">终极梦想</span>
+    <div class="card-title"><span class="star">★</span>双百梦——为梦想而奋斗的人生没有句号</div>
+    <div class="card-body">
+      茅理翔的第六个梦——双百梦：<br>
+      ① <span class="hl">活到100岁</span>——"我要成为健健康康的百岁老人，还能为大家服务16年"<br>
+      ② <span class="hl">帮助大家成为百年老店</span>——"欧美日本为什么强大？他们拥有世界最多的百年老店。中国到时候一定要创造一大批具有家国情怀的百年老店"<br>
+      <span class="quote">"心中有梦想，有梦想就有太阳，有太阳就有光明，有光明就有能量，有能量就不累了。"</span>
+    </div>
+    <div class="card-kw"><span class="pill hot">双百梦</span><span class="pill">终身奋斗</span><span class="pill">终极愿景</span></div>
+    <button class="angle-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')"><span class="arrow">▶</span> 选题角度（4个）</button>
+    <div class="angle-section">
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">百岁老人+百年老店——人应该怎么老去？</span></div><div class="angle-desc">茅理翔83岁仍在拼命做双百梦。重新定义了"养老"——不是躺平等老，而是为梦想而"不老"。金句："不是活到100岁才了不起，是100岁还在帮别人成为百年老店才了不起。"</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-guandian">创业观点</span><span class="angle-title">为什么欧美日本有最多百年老店？中国也必须有</span></div><div class="angle-desc">从全球百年老店分布看中国企业的差距。讲"家国情怀"——不是做大做强就够了，要做"久"。适合激发企业家的长远视野。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-rensheng">人生感悟</span><span class="angle-title">"心中有梦想就有太阳，有太阳就有光明，有光明就有能量"</span></div><div class="angle-desc">这是茅理翔晚年说得最多的一段话。讲"梦想的能量学"——不是玄学，是一个80多岁老人用一生验证的真理：人不是先有力气再追梦，是追梦了才有使不完的力气。</div></div>
+      <div class="angle-card"><div class="angle-header"><span class="angle-type t-tongdian">时代痛点</span><span class="angle-title">你的人生有几个梦？——从8岁到83岁，六个梦全部实现</span></div><div class="angle-desc">茅理翔8岁争气梦、25岁振兴家乡梦、45岁振兴民族工业梦、56岁民族品牌梦、66岁家业长青梦、83岁双百梦。用六梦串联一生，引发观众反思：我的人生有几个梦？我实现了几个？</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="dream-bridge"><div class="dream-badge">🏆 传承梦 → 家国梦 → 双百梦</div></div>
+
+</div>
+
+<!-- ═══════════ 角度类型图例 ═══════════ -->
+<div style="max-width:1100px;margin:20px auto 40px;padding:0 28px;">
+  <h3 style="text-align:center;font-size:1.1em;color:#4a3828;margin-bottom:16px;">选题角度类型说明</h3>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:.78em;">
+    <span class="angle-type t-rensheng">人生感悟</span><span style="color:#6b5b48;margin-right:12px;">从故事中提炼的生命智慧</span>
+    <span class="angle-type t-guandian">创业观点</span><span style="color:#6b5b48;margin-right:12px;">企业管理与创业方法论</span>
+    <span class="angle-type t-tongdian">时代痛点</span><span style="color:#6b5b48;margin-right:12px;">回应当下社会焦虑与话题</span>
+    <span class="angle-type t-fangfa">方法论</span><span style="color:#6b5b48;margin-right:12px;">可复制的实操框架</span>
+    <span class="angle-type t-qinggan">情感共鸣</span><span style="color:#6b5b48;margin-right:12px;">触动人心、引发共情</span>
+    <span class="angle-type t-shangye">商业智慧</span><span style="color:#6b5b48;margin-right:12px;">市场洞察与战略思维</span>
+    <span class="angle-type t-jiaoyu">教育启示</span><span style="color:#6b5b48;margin-right:12px;">亲子/家庭教育视角</span>
+  </div>
+</div>
+
+<!-- ═══════════ 视频号选题库 ═══════════ -->
+<div class="video-section">
+  <h2>短视频选题方向汇总</h2>
+  <div class="h2sub">以上全部角度的精选整合 · 按题材分类 · 可直接用于拍摄排期</div>
+  <div class="topic-grid">
+
+    <div class="topic-card tc1"><span class="tc-cat">★ 争气励志</span>
+      <h3>150斤谷子到双百梦——一个人的争气史</h3>
+      <p>8岁借谷被母亲抱着痛哭→15岁立志实业→18岁病瘫自学→22岁含着止痛片走向社会→45岁下海→66岁第三次创业→83岁双百梦。用"争气"二字贯穿全片。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：3-4min</div>
+    </div>
+
+    <div class="topic-card tc2"><span class="tc-cat">★ 创业商战</span>
+      <h3>广交会摆地摊：被罚款300元，换来世界第一</h3>
+      <p>混进场馆→无人问→灵机一动学茅台→被没收罚款→大门口摆地摊→华人1.8万美金第一单。金句："广交会门口摆地摊的人，后来成了世界点火枪大王。"</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc3"><span class="tc-cat">★ 家族情感</span>
+      <h3>太太是我的"天眼"——最浪漫的爱情故事</h3>
+      <p>病瘫时不离不弃→做厂长最痛苦那天她下海救我→眼盲后每天拉着我上班→"年轻时不敢牵手，老了天天牵"。创业者背后那个伟大的女人。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc4"><span class="tc-cat">★ 父与子</span>
+      <h3>我叫儿子放弃上海户口回到小镇</h3>
+      <p>茅忠群交大硕士毕业→拿上海户口→准备赴美读博→"你回来吧，做一件大事"→放弃一切回到慈溪→调研数百个厨房→做出第一台适合中国的油烟机。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：3-4min</div>
+    </div>
+
+    <div class="topic-card tc5"><span class="tc-cat">★ 传承智慧</span>
+      <h3>"带三年帮三年看三年"——中国式交接班</h3>
+      <p>300万家族企业面临传承，成功率仅30%。方太的九年交接班计划→大胆交坚决交彻底交→彻底不管→哈佛案例。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：4min</div>
+    </div>
+
+    <div class="topic-card tc6"><span class="tc-cat">★ 逆袭人生</span>
+      <h3>含着止痛片走出来的百亿企业家</h3>
+      <p>两次瘫痪→含止痛片走向社会→十年供销五子登科→两次车祸坚持跑业务→55岁价格战逼到悬崖→56岁二次创业→66岁三次创业→83岁还在讲课。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：4min</div>
+    </div>
+
+    <div class="topic-card tc1"><span class="tc-cat">★ 商战故事</span>
+      <h3>第一桶金：一张火车票发现的亿万商机</h3>
+      <p>火车上偶遇供销员→得知"定触簧片"全国仅一家生产→中途下车追到上海→软磨硬泡10个样品→跟到供销科长家→宁波年糕打动老乡→独家垄断。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc2"><span class="tc-cat">★ 低谷重生</span>
+      <h3>做厂长最痛苦的一天：工人哭的哭走的走</h3>
+      <p>创业第二年→六个月停工→副厂长和技术员都跑了→有人劝我回家搞小作坊→"我不能当逃兵"→太太下海→擦干血迹含止痛片继续跑→找到点火器翻身。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc3"><span class="tc-cat">★ 时代印记</span>
+      <h3>"五子登科"——80年代供销员的真实生活</h3>
+      <p>跳上火车像耗子→到对方单位像孙子→回旅馆像耗子→回家像公子→算账像傻子。爬火车被推下摔得浑身是血。用幽默讲述那个年代的创业艰辛。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐ | 口播时长：2-3min</div>
+    </div>
+
+    <div class="topic-card tc4"><span class="tc-cat">★ 企业家精神</span>
+      <h3>三次危机，把家人一个一个拉下海——傻子精神</h3>
+      <p>第一次：太太下海→第二次：女儿女婿结婚第三天下海→第三次：儿子放弃博士回来。金句："假如没有这样的傻子精神，能有今天的方太吗？"</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc5"><span class="tc-cat">★ 产品故事</span>
+      <h3>蹲在灶台边三个月，就为看油烟往哪飘</h3>
+      <p>欧式油烟机不适合中国厨房→茅忠群蹲灶台边观察油烟走向→设计出第一台深型油烟机→上市引爆→四股方太旋风→每年5%收入投入研发。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc6"><span class="tc-cat">★ 晚年传奇</span>
+      <h3>66岁从零开始——创业就是幸福，创业就是快乐</h3>
+      <p>交接班完成→有人劝享受人生→"我的细胞里只有创业二字"→创办学校→不拿工资不拿讲课费→16年如一日→"心中有梦想就有太阳"。</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc1"><span class="tc-cat">创业方法论</span>
+      <h3>从1.2美金跌到0.3美金——我是怎么决定转型的</h3>
+      <p>世界第一了→几十家模仿者→价格战→几乎亏损→800人等着吃饭→一个决定：必须二次创业。为创业者讲解"什么时候该转型、怎么转型"。</p>
+      <div class="tc-stars">热度：⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc2"><span class="tc-cat">企业文化</span>
+      <h3>一个草根工厂的"春晚"——方太杯的故事</h3>
+      <p>1986年首次盈利→全厂上台唱跳→冲制车间主任头被划破缝针仍上台→每年春节办→飞翔金鹰杯→方太方太杯→持续38年。诚信文化也诞生于此：36年按月发工资。</p>
+      <div class="tc-stars">热度：⭐⭐⭐ | 口播时长：2-3min</div>
+    </div>
+
+    <div class="topic-card tc3"><span class="tc-cat">品牌智慧</span>
+      <h3>"方太"名字的由来——我儿子买了一个名字</h3>
+      <p>香港美食主持人"方太"→茅忠群高价买下→三大定位诞生→28年坚守→三品合一→儿子亲手写"捍卫"两字。品牌定位、品牌命名背后的商业智慧。</p>
+      <div class="tc-stars">热度：⭐⭐⭐ | 口播时长：2-3min</div>
+    </div>
+
+    <div class="topic-card tc4"><span class="tc-cat">时代见证</span>
+      <h3>"创二代"三个字的诞生——达沃斯论坛演讲</h3>
+      <p>富二代被骂坏二代→带学生到天津达沃斯→"摘富的帽子，戴创的帽子"→一字之改如钱塘江大潮→各地成立创二代联谊会。</p>
+      <div class="tc-stars">热度：⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc5"><span class="tc-cat">读书思考</span>
+      <h3>瘫痪在床三年，我读了两本书改变一生</h3>
+      <p>《钢铁是怎样炼成的》→坚定信念；《中医学概论》→自学针灸→在自己身上扎针实验。适合"读书改变命运"类选题，励志又有实操感。</p>
+      <div class="tc-stars">热度：⭐⭐⭐ | 口播时长：2-3min</div>
+    </div>
+
+    <div class="topic-card tc6"><span class="tc-cat">迪拜奇遇</span>
+      <h3>我在迪拜商场买到了自己出口的点火枪</h3>
+      <p>参加迪拜博览会→点火枪卖完了→跑五金店→发现店里卖的就是自己出口的→1美金→4美金→顺便发现挂钩商机→从此"参展必淘新品"。</p>
+      <div class="tc-stars">热度：⭐⭐⭐ | 口播时长：3min</div>
+    </div>
+
+    <div class="topic-card tc1"><span class="tc-cat">六梦串联</span>
+      <h3>我一生做了六个梦，每个梦都按时实现了</h3>
+      <p>8岁争气梦→25岁振兴家乡梦→45岁振兴民族工业梦→56岁民族品牌梦→66岁家业长青梦→83岁双百梦。六梦连讲，结尾："你的人生有几个梦？"</p>
+      <div class="tc-stars">热度：⭐⭐⭐⭐⭐ | 口播时长：4-5min</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer-bar">
+  <strong>茅理翔人生时间线</strong> · 六大梦 · 五次转身 · 一生奋斗 · 100+选题角度<br>
+  内容来源：茅理翔知识库 · 适用账号：创翔薪火（视频号）
+</div>
+
+<script>
+(function(){
+var ENHANCE_DATA = {"0":{"0":{"viewpoints":["我说，人生最大的资本不是你口袋里有多少钱，是你心里有多少不甘。我出生那天，家里连一片瓦都没有，穷得不能再穷了。但你看看，后来我们做出了百亿方太。起点低不等于终点低，这是我这辈子最深的信念。","你问我什么叫「无中生有」？我告诉你，就是在最穷的时候，还能做梦。穷人家的孩子最大的本事就是——什么都没有，什么都不怕失去。这种劲头，比任何商学院教的东西都管用。"],"references":["口播选题：人生最大的本钱不是钱——一个80岁老人的回答","系列选题：从零到百亿——茅理翔的人生经济学","互动选题：你的起点比茅理翔高吗？你还有什么理由不努力？","金句提取：「起点低不等于终点低」——适合30秒短视频"]},"1":{"viewpoints":["我父亲只念过三年小学，但他是我们村里最正直的人。我母亲没上过一天学，但她比谁都坚强。他们没有给我留下什么财富，但他们给了我两样东西——正直和坚韧。这是我一生最宝贵的遗产。","你想想看，现在做父母的拼命给孩子攒钱、报班、买学区房。可我说，钱会花完，班会上完，但品格是一辈子的。我母亲十指缠满胶布的样子，比任何名言警句都管用——它教会我，做人要硬气。"],"references":["口播选题：穷人家最值钱的遗产不是钱——我父母的两个词","亲子选题：你给孩子最贵的东西是什么？","情感选题：那些比金钱更值钱的东西——一个儿子的自述","互动选题：你从父母身上学到的最重要的一件事是什么？"]}}};
+var NEW_ANGLES_DATA = {"0":[{"type":"t-shangye","label":"商业智慧","title":"穷人家的孩子为什么更容易成大事？","desc":"统计显示，白手起家的企业家中超过60%出身贫寒。用茅老的真实经历，讲\"贫穷是最大的商业训练场\"——对市场的饥饿感、对机会的敏锐度、对失败的免疫力，都是穷日子逼出来的。","viewpoints":["我说，穷人家的孩子做企业有一个天然优势——饥饿感。不是肚子饿，是对机会的饥饿。我穷过，所以每一个机会我都拼命抓住。这种饥饿感，是富人子弟学不来的。","你问我贫穷是不是一种优势？我说，在创业这件事上，是的。穷日子教会你三件事：不怕苦、不惜力、不认命。这三样东西比任何商学院的文凭都管用。"],"references":["口播选题：穷人家的孩子为什么更容易成大事？","商业选题：贫穷是最大的商业训练场","互动选题：你觉得贫穷是动力还是阻碍？"]},{"type":"t-fangfa","label":"方法路径","title":"没有资源的时候怎么起步？看看我就知道了","desc":"我创业的时候没有资金、没有技术、没有人脉，靠的就是三个字：不认命。适合正在底层挣扎、觉得无从起步的年轻人。","viewpoints":["我说，没有资源的时候，你最大的资源就是你自己的那口气。我创业的时候什么都没有，但我有争气的劲头。你有了这股劲，资源会来找你。","你问我没有资源怎么起步？我说很简单——先动起来。不要等条件完美，条件永远不会完美。我当年什么都没有就下了海，路是走出来的，不是等出来的。"],"references":["口播选题：没有资源的时候怎么起步？","方法选题：先动起来——条件永远不会完美","金句提取：\"路是走出来的，不是等出来的\""]}],"1":[{"type":"t-shangye","label":"商业智慧","title":"150斤谷子——我人生中第一次\"谈判\"","desc":"8岁的孩子闯祸，父母赔了150斤谷子。这是茅理翔人生中第一次面对\"代价\"和\"责任\"。用商业视角重读这个故事：每一次危机背后都藏着一颗种子。","viewpoints":["我说，150斤谷子是我人生的第一堂商业课——做任何事都有代价。后来我做企业，每一次决策都先想代价。你想好了代价，做起来就不怕了。","你问我经商最重要的是什么？我说，是知道代价。8岁那年的150斤谷子教会我：任何收获都有代价，你要先问问自己，愿不愿意付。"],"references":["口播选题：150斤谷子——我人生的第一堂商业课","商业选题：知道代价的人才能做好决策","金句提取：\"任何收获都有代价\""]}],"2":[{"type":"t-fangfa","label":"方法路径","title":"看不见的力量——母亲教我的\"笨功夫\"","desc":"母亲不会说什么大道理，但她每天都在用行动告诉我：再难的事，一针一针地做，总能做完。这种\"笨功夫\"哲学，后来成了我做企业的底层逻辑。","viewpoints":["我说，做企业最怕什么？最怕聪明反被聪明误。我母亲不会走捷径，她就一针一针地缝。后来我做企业，也用这个方法——一步一步地做，不走捷径。笨功夫反而是最快的功夫。","你问我做企业有没有什么秘诀？我说没有秘诀，就是笨功夫。方太做了28年油烟机，每年5%投入研发，从不间断。这不就是我母亲一针一针缝衣服的方法吗？"],"references":["口播选题：笨功夫才是真功夫——母亲教我的方法","方法选题：不走捷径的捷径","金句提取：\"笨功夫反而是最快的功夫\""]}],"3":[{"type":"t-rensheng","label":"人生感悟","title":"15岁立的志，决定了我一辈子走什么路","desc":"茅理翔15岁在东山中学听到吴锦堂的故事后，立下了\"实业报国\"的志向。这个15岁的志向不是一阵风，它持续了70年。","viewpoints":["我说，少年时代立下的志向，就像一颗种子，你不一定马上看到它发芽，但它在土里一直长。我15岁听了吴锦堂的故事，心里种下了\"实业报国\"四个字。从那以后，我做的每一个选择，都是这四个字在指引。","你问我为什么能做到三次创业？我说，就是因为我15岁就知道自己要做什么。一个人的方向定了，走得慢没关系，怕的是走错方向。年轻人，你们的方向定了吗？"],"references":["口播选题：15岁立的志，决定了我70年的路","教育选题：榜样教育的力量——从吴锦堂到茅理翔","互动选题：你15岁的时候在做什么？现在呢？"]}],"4":[{"type":"t-fangfa","label":"方法路径","title":"瘫痪三年我做了什么？——逆境中的\"笨办法\"","desc":"两次瘫痪，茅理翔没有躺平等死——他读了两本书，自学了针灸，在自己身上试针。用最朴素的方法论告诉观众：逆境中最好的自救就是\"学点什么\"。","viewpoints":["我说，逆境中的\"笨办法\"最管用。什么是笨办法？就是学点什么、做点什么。不需要多聪明，不需要多高级，就是在最差的环境里做最简单的事。我在病床上学针灸，这个办法够笨吧？但就是它让我站起来了。","你问我方法论？我说没有方法论，只有\"笨办法\"——学点什么。你失恋了，学做饭。你失业了，学编程。你生病了，学养生。笨办法不酷，但它有效。"],"references":["口播选题：逆境自救的笨办法——学点什么","方法选题：不需要方法论，只需要\"笨办法\"","互动选题：你在最低谷时做了什么？"]}],"5":[{"type":"t-rensheng","label":"人生感悟","title":"教书不是我的终点，是路过的风景","desc":"茅理翔做了几年民办教师，这段经历虽然不是他人生的主线，但教会了他一件事——会讲道理、会表达。","viewpoints":["我说，人生没有白走的路。我在天元中学教书的时候，不知道这对我以后有什么用。但后来我办学校、讲上千堂课，用的就是当年教书的本事。你走的每一步，都不会白走。","有人说做教师是浪费时间，我说不对。教书教会我怎么把复杂的事情说清楚、怎么说才能让人听进去。这个本事，后来成了我做企业、做校长最大的武器。"],"references":["口播选题：人生没有白走的路——从教师到校长","职场选题：你现在的\"弯路\"可能是未来的捷径","金句提取：\"你走的每一步，都不会白走\""]}],"6":[{"type":"t-shangye","label":"商业智慧","title":"带病创业——我凭什么敢下海？","desc":"含着止痛片还要跑供销，这种拼命不是蛮干，是因为看到了别人看不到的机会。","viewpoints":["我说，含着止痛片也要出去，不是我多能吃苦，是因为我知道外面有我想要的东西。止痛片管的是身体的痛，管不了心里的那股劲。心里有劲，身体再痛也挡不住。","有人问我身体那么差为什么要拼命？我说，不是我拼命，是那个年代不拼命就没饭吃。当你真正想要一样东西的时候，什么平衡不平衡的，先干了再说。"],"references":["口播选题：含着止痛片跑供销——身体痛挡不住心里的劲","创业选题：带病创业，凭什么敢下海？","金句提取：\"止痛片管身体的痛，管不了心里的劲\""]}],"7":[{"type":"t-fangfa","label":"方法路径","title":"白天做账晚上教课——我的时间管理法","desc":"茅理翔十年会计生涯，白天做账、晚上教夜校，同时还在自学。用他的时间管理经验告诉年轻人：时间不是挤出来的，是规划出来的。","viewpoints":["我说，时间不是挤出来的，是规划出来的。我做会计十年，白天做账、晚上教夜校，还自学了不少东西。你问我累不累？累，但我心里清楚，每个小时我都在往目标靠近一步。有方向的时间，永远不白费。","现在年轻人说没时间，我说你真没时间还是没规划？我做会计的时候，一天24小时恨不得当48小时用。但我不是乱忙，我每天早上就知道今天要做什么、学什么。这种习惯，后来做企业也用上了。"],"references":["口播选题：十年会计教会我的时间管理法","方法选题：白天做账晚上教课——我是怎么安排时间的","职场选题：你说没时间？看看我怎么挤出时间的"]}],"8":[{"type":"t-rensheng","label":"人生感悟","title":"至暗时刻——我家被抄了两次","desc":"文革期间父亲被关进牛棚，家里两次被抄。这段经历教会了茅理翔：无论外界如何混乱，内心的正直不能丢。","viewpoints":["我说，我父亲一生正直，却被关进牛棚。那年头是非颠倒，好人是坏人，坏人是好人。但我父亲从来没低头认错，因为他没做错。这件事教会我：外界可以打倒你，但你的正直不能被打倒。","有人问我那几年怎么过来的？我说，就一个字——忍。忍不是认输，是等你出头的那天。我父亲在牛棚里从来没放弃过正直，我在外面也从来没放弃过信念。后来我做企业遇到再大的困难，都没那几年难。"],"references":["口播选题：父亲在牛棚里教我的——正直不能被打倒","历史选题：至暗时刻如何保持内心光明","金句提取：\"外界可以打倒你，但你的正直不能被打倒\""]}],"9":[{"type":"t-qinggan","label":"情感共鸣","title":"她不是嫁给了我，是嫁给了我的命运","desc":"张招娣嫁给茅理翔的时候，知道他身体差、家境穷、前途未卜。但她还是嫁了。","viewpoints":["我说，我太太嫁给我的时候，什么都没有。我身体差、家里穷、前途未卜，但她还是嫁了。后来她跟我经历了所有的苦——我瘫痪她照顾，我创业她下海，我眼盲她当我的天眼。她是嫁给了我这个人，也是嫁给了我所有的苦。","你们现在找对象看什么？看房子、看车子、看学历。我说，你看错了。你要看的是这个人值不值得你跟。我太太跟了我，不是因为我有什么，是因为她相信我将来会有什么。这种信任，比任何彩礼都贵。"],"references":["口播选题：她嫁给了一无所有的我——也嫁给了我所有的苦","情感选题：什么才是真正的\"门当户对\"？","互动选题：你觉得找对象最应该看什么？"]}],"10":[{"type":"t-fangfa","label":"方法路径","title":"跑供销的土办法——我走了十万公里路","desc":"茅理翔十年供销生涯，用最原始的方法跑遍了大半个中国。没有手机、没有导航，就靠一张嘴两条腿。","viewpoints":["我说，跑供销没有什么技巧，就是勤奋。我十年走了十万公里路，爬过火车、睡过车站、被人推下车摔得浑身是血。你问我怎么做到的？我说没有方法，就是脚不停、嘴不停。做销售就是这样，勤奋是最好的方法。","现在做销售讲究什么CRM、什么数据驱动，我说都对。但我说，最根本的还是勤奋。我那时候什么工具都没有，就靠两条腿一张嘴，照样做成了\"五子登科\"。工具可以变，但勤奋永远不过时。"],"references":["口播选题：跑供销的土办法——十万公里路走出来的经验","方法选题：销售的本质不是技巧，是勤奋","创业选题：没有资源的年代怎么跑业务？"]}],"11":[{"type":"t-shangye","label":"商业智慧","title":"一张火车票发现亿万商机——我是怎么抓住的","desc":"茅理翔在火车上偶然听到\"定触簧片\"全国只有一家生产，立即中途下车追到上海。","viewpoints":["我说，做企业最重要的能力不是执行力，是嗅觉——闻到机会的能力。我在火车上听到\"定触簧片\"三个字，心里就咯噔一下：全国只有一家生产？这就是商机啊！然后我做了一件事——下车去追。","有人问我怎么发现商机？我说，商机不会敲门找你，它就在你身边，就看你能不能闻到。我在火车上闻到了，追到上海，软磨硬泡拿了10个样品，后来垄断了整个宁波市场。这一追，就追出了我的第一桶金。"],"references":["口播选题：一张火车票发现的亿万商机——我是怎么追到的","商业选题：商机不会敲门——你有没有闻到机会的能力？","方法选题：从听到信息到拿到订单——我的三步法"]}],"12":[{"type":"t-guandian","label":"创业观点","title":"从零开始办厂——我犯过的三个错","desc":"茅理翔第一次办厂时走了一些弯路。用他的亲身经历告诉创业者：第一次创业一定会犯错。","viewpoints":["我说，第一次办厂我犯了三个错：一是什么都想做、什么都不精；二是技术没吃透就敢上马；三是以为有了厂房就有了一切。后来我才知道，办厂最需要的不是厂房，是产品和客户。这个教训值多少钱？值我后来所有的成功。","有人问第一次创业最重要的是什么？我说不是钱，不是厂房，是找到你的核心产品。我第一次办厂走了弯路，后来找到了点火器才走上正轨。年轻人，不要怕走弯路，弯路也是路，走了才知道哪条对。"],"references":["口播选题：第一次办厂我犯的三个错——价值千万的教训","创业选题：新手上路必犯的错误——我的亲身经历","方法选题：怎么找到你的核心产品？"]}],"13":[{"type":"t-fangfa","label":"方法路径","title":"厂长最痛苦的一天——我是怎么熬过来的","desc":"副厂长和技术员都跑了，工人哭的哭走的走。茅理翔说：\"我不能当逃兵。\"","viewpoints":["我说，做厂长最痛苦的一天不是亏损，是人心散了。副厂长跑了、技术员走了、工人哭的哭走的走。有人劝我回家搞小作坊。我说：\"我不能当逃兵。\"就这一句话，我撑住了。后来太太下海，我擦干血迹继续跑业务。人呐，最怕的不是困难，是认输。","你问我最黑暗的时候怎么做的决策？我说，最黑暗的时候最适合做决策，因为你已经没什么可失去的了。我决定：一、不关厂；二、太太下海帮我；三、找新产品。这三个决定救了我的厂。做决策不需要等天亮，在黑暗中也能做。"],"references":["口播选题：厂长最痛苦的一天——我做了三个决定","创业选题：危机中怎么决策？我的方法论","金句提取：\"最黑暗的时候最适合做决策\""]}],"14":[{"type":"t-shangye","label":"商业智慧","title":"中国第一支脉冲点火器——我是怎么做到的","desc":"从研发到量产，茅理翔带领团队做出了中国第一支脉冲点火器。用这个产品创新故事讲\"细分市场第一\"的战略价值。","viewpoints":["我说，做企业有个秘诀——做第一个。中国第一支脉冲点火器是我做出来的，从那以后我就是这个领域的老大。你说第一个有什么好？好处就是——所有的路都是你开的，后面的都得跟着你走。","有人问我怎么做到中国第一？我说没有什么秘诀，就是我在最困难的时候，没有放弃找新产品。点火器不是天上掉下来的，是我和技术员一个个试出来的。做第一个不容易，但做第一个的好处是——你定了规矩，别人跟着你。"],"references":["口播选题：中国第一支脉冲点火器是怎么诞生的","商业选题：做第一个比做最大的更重要","创新选题：从零到一的突破——我是怎么找到新产品的"]}],"15":[{"type":"t-shangye","label":"商业智慧","title":"一个草根工厂的\"春晚\"——企业文化值多少钱？","desc":"茅理翔从1986年开始每年办文艺汇演，冲制车间主任头被划破缝针还坚持上台。","viewpoints":["我说，企业文化不是写在墙上的标语，是刻在心里的信念。我们厂办文艺汇演，冲制车间主任头上缝了针还上台唱歌，你说这是什么？这就是文化。36年按月发工资、38年坚持办春晚——方太的文化不是设计出来的，是做出来的。","有人问我企业文化值多少钱？我说值整个方太。没有文化，36年按月发工资做不到；没有文化，38年办春晚做不到。文化是看不到的，但它是最值钱的资产。"],"references":["口播选题：一个草根工厂的\"春晚\"——企业文化值多少钱","管理选题：企业文化不是标语——我用了38年证明了它","金句提取：\"文化是看不到的，但它是最值钱的资产\""]}],"16":[{"type":"t-fangfa","label":"方法路径","title":"被赶出去之后怎么办？——广交会逆袭三步法","desc":"茅理翔在广交会三次被赶，最后在大门口摆地摊拿到了1.8万美金的华人第一单。","viewpoints":["我说，广交会那三天，是我这辈子最传奇的经历。被赶了三次，一般人早就走了。但我不走。你赶我出去，我就到门口摆地摊。结果呢？1.8万美金的华人第一单，就是在地摊上签的。你说这是什么方法？我说就是——被拒绝了不要走，换种方式再来。","有人问我怎么面对拒绝？我说，拒绝是常态，接受才是意外。我在广交会被拒绝了三次，但我换了个方式——摆地摊。结果比在馆里还成功。做企业、做销售，被拒绝不是结束，是换方法的信号。"],"references":["口播选题：广交会逆袭三步法——被拒绝之后怎么办","方法选题：拒绝不是结束，是换方法的信号","金句提取：\"广交会门口摆地摊的人，后来成了世界点火枪大王\""]}],"17":[{"type":"t-shangye","label":"商业智慧","title":"全球占有率超50%的秘密——不是技术，是速度","desc":"茅理翔做世界点火枪大王靠的不是什么高深技术，是比别人快。","viewpoints":["我说，做到世界第一不是靠技术多先进，是靠速度比别人快。我做点火枪的时候，别人还在研究，我已经出货了；别人出货了，我已经铺渠道了。等他们反应过来，我已经占了全球50%以上的市场。做生意就是这样，快一步就是快一辈子。","有人问我全球占有率超50%的秘诀是什么？我说就一个字——快。快决策、快生产、快出货。不是每一步都要完美，但每一步都要比别人快。速度本身就是壁垒，等别人追上来的时候，你已经不在那个位置了。"],"references":["口播选题：全球占有率50%的秘密——不是技术，是速度","商业选题：速度壁垒——快一步就是快一辈子","战略选题：怎么在细分市场做到世界第一？"]}],"18":[{"type":"t-guandian","label":"创业观点","title":"在迪拜买到了自己的产品——我发现了什么？","desc":"茅理翔在迪拜五金店发现自己出口的点火枪被翻了4倍价格出售。","viewpoints":["我说，在迪拜看到自己的点火枪被翻了4倍卖，我心里一惊——我辛辛苦苦做出来的产品，大头利润都让别人赚了。这件事教会我：只做制造不碰品牌和渠道，等于把最厚的利润让给别人。后来我做方太，一定要做品牌，就是迪拜那一课教我的。","有人问我为什么要做品牌不做代工？我说，你去迪拜看看就知道了。我1美金出厂的点火枪，迪拜卖4美金，中间3美金是谁赚了？不是我。做制造是赚辛苦钱，做品牌才能赚价值钱。这就是微笑曲线，我不是在书上看到的，是在迪拜五金店看到的。"],"references":["口播选题：迪拜五金店给我上的一课——为什么要做品牌","商业选题：微笑曲线的实战版——我在迪拜亲身经历的","战略选题：代工vs品牌——一个点火枪厂长的选择"]}],"19":[{"type":"t-fangfa","label":"方法路径","title":"最信任的人变成竞争对手——我学到了什么？","desc":"茅理翔一手培养的外协厂反过头来跟他抢客户、打价格战。这种\"教会徒弟饿死师傅\"的经历让他学到了：核心技术绝不能外包。","viewpoints":["我说，我最痛苦的不是竞争对手，是我亲手培养的合作伙伴反过头来打我。他们用我教的技术、我给的订单，反过来抢我的客户。这件事教会我一个道理：核心技术绝不能外包，必须牢牢掌握在自己手里。","有人问我怎么构建企业的护城河？我说，第一道护城河就是核心技术自己掌握。我吃过这个亏，所以我后来做方太，每年5%的收入投入研发，绝不含糊。护城河不是挖一次就完的，是要年年挖、月月挖。"],"references":["口播选题：教会徒弟饿死师傅——我的血泪教训","战略选题：企业护城河怎么建？我走过的弯路你别走","方法选题：核心技术绝不能外包——一个价值亿万的经验"]}],"20":[{"type":"t-shangye","label":"商业智慧","title":"1.2美金跌到0.3美金——我是怎么决定转型的","desc":"价格战打到几乎亏损，800人等着吃饭。茅理翔做了一个痛苦但正确的决定：放弃点火枪老大地位，转型做油烟机。","viewpoints":["我说，1.2美金跌到0.3美金，那不是数字，是800个人等着吃饭的压力。我当时有两个选择：继续打价格战，或者转型做新产品。我选了转型。为什么？因为我知道，价格战没有赢家，只有谁先死的区别。转型是最难的决定，但也是最对的决定。","有人问我什么时候该转型？我说，当你发现无论怎么努力，利润都在下降的时候，就该转型了。我56岁放弃点火枪做油烟机，当时所有人都觉得我疯了。但我说，不转型才是真疯。后来方太证明了——转对了。"],"references":["口播选题：1.2美金跌到0.3——我做了最难的决定","商业选题：什么时候该转型？我的三个判断标准","方法选题：价格战没有赢家——我56岁转型的经验"]}],"21":[{"type":"t-guandian","label":"创业观点","title":"我叫儿子放弃上海户口——谁给我的底气？","desc":"茅忠群交大硕士毕业、拿上海户口、准备赴美读博，茅理翔一句\"你回来吧\"改变了全家的命运。","viewpoints":["我说，叫儿子放弃上海户口回来，不是一时冲动。我看了市场、看了机会、看了我们的能力。我知道油烟机市场没有真正的中国品牌，这是一个巨大的空白。我对忠群说：\"你回来，我们一起做一件大事。\"他信了我，我也没让他失望。","有人问我怎么敢让儿子放弃那么好的前途？我说，因为我看到了比上海户口更大的东西——中国厨房需要一台自己的油烟机。这不是赌博，是判断力。做企业家最重要的就是判断力——判断什么该做、什么该放弃。"],"references":["口播选题：我叫儿子放弃上海户口——谁给我的底气","创业选题：家族创业的勇气和判断力","方法选题：怎么判断一个机会值不值得全家扑上去？"]}],"22":[{"type":"t-rensheng","label":"人生感悟","title":"全家人都下海——这不是傻，是信","desc":"太太下海、女儿女婿结婚第三天下海、儿子放弃博士回来。","viewpoints":["我说，全家人都下海，有人说我傻、有人说我疯。但我说，这不是傻，是信。我信我的判断，我信我的家人，我信我们做的是对的。假如没有这样的傻子精神，能有今天的方太吗？我说不能。","有人问我后不后悔把全家人都拉进创业？我说不后悔，因为他们都成了。太太帮我管了最难的事，女儿女婿撑住了工厂，儿子做成了方太。我不是在冒险，我是在用人最宝贵的信任。信任，是创业最大的资本。"],"references":["口播选题：全家下海不是傻，是信——一个创业者的底气","情感选题：我把信任押在了家人身上","金句提取：\"假如没有这样的傻子精神，能有今天的方太吗？\""]}],"23":[{"type":"t-shangye","label":"商业智慧","title":"\"方太\"这个名字怎么来的——品牌命名的商业逻辑","desc":"茅忠群高价买下香港美食主持人\"方太\"的名字使用权。用这个案例讲品牌命名的商业智慧。","viewpoints":["我说，\"方太\"这个名字是忠群买来的。当时很多人觉得不值得花那么多钱买个名字。但我说，好名字是品牌成功的一半。你看看，\"方太\"两个字，好记、好念、有家的温暖。28年了，这个名字值不值？太值了。","有人问我品牌命名有什么讲究？我说，名字是你的第一张名片。方太这两个字，让消费者一听就觉得亲切、有家的感觉。我们做的是厨房电器，家就是我们的核心。名字和产品要合，合了就对了。"],"references":["口播选题：\"方太\"名字的由来——我儿子买了一个名字","品牌选题：好名字是品牌成功的一半","方法选题：品牌命名的商业逻辑——我花多少钱都值"]}],"24":[{"type":"t-fangfa","label":"方法路径","title":"蹲灶台三个月——我教你的产品研发法","desc":"茅忠群蹲在灶台边观察了三个月油烟走向，设计出第一台深型油烟机。","viewpoints":["我说，做产品最怕什么？最怕坐在办公室里想。你要到用户那里去，看他们怎么用、有什么痛点。我儿子蹲在灶台边看了三个月，才设计出第一台真正适合中国厨房的油烟机。这不是什么高深的方法论，就是四个字——到现场去。","有人问我怎么做出好产品？我说，没有捷径，就是到用户的生活中去。欧式油烟机不好用，为什么？因为它不是为中国厨房设计的。我儿子蹲灶台三个月才知道中国厨房的油烟有多大。你不蹲，你永远不知道。"],"references":["口播选题：蹲灶台三个月——最朴素的产品研发法","方法选题：到现场去——产品研发的第一课","金句提取：\"你不蹲在用户那里，你永远不知道他们要什么\""]}],"25":[{"type":"t-shangye","label":"商业智慧","title":"五大创新——方太为什么能赢洋品牌？","desc":"方太用五大创新打败了洋品牌：产品创新、技术创新、服务创新、管理创新、文化创新。","viewpoints":["我说，方太为什么能赢洋品牌？不是靠一个创新，是靠五个创新一起上。产品、技术、服务、管理、文化，五个维度同时创新，洋品牌顾得了这个顾不了那个。创新不是单打独斗，是团队作战。","有人问我创新的秘诀？我说，秘诀就是不要只在一个地方创新。你产品好了，服务跟不上不行；技术好了，管理跟不上也不行。方太的五大创新是一个体系，缺了哪个都不行。创新要全面，不能只顾一头。"],"references":["口播选题：五大创新——方太怎么打赢洋品牌","商业选题：创新不是单打独斗——我的创新矩阵","方法选题：怎么构建全方位的创新体系？"]}],"26":[{"type":"t-guandian","label":"创业观点","title":"超越洋品牌——中国制造凭什么？","desc":"方太从0做到行业第一，超越了所有洋品牌。","viewpoints":["我说，中国制造凭什么超越洋品牌？凭的是我们更懂中国的消费者。洋品牌再厉害，他们不懂中国厨房的油烟有多大，不懂中国人炒菜的温度有多高。方太赢在\"懂\"这个字上。懂用户，才是最大的竞争力。","有人问我怕不怕洋品牌？我说不怕。因为我知道，在中国厨房这件事上，没有人比我们更懂。我们蹲过灶台、走过千家万户、研究过中国菜的每一种做法。这种理解力，洋品牌花多少钱都买不到。"],"references":["口播选题：超越洋品牌——中国制造凭的是\"懂\"","品牌选题：更懂中国用户——方太赢在哪里","金句提取：\"懂用户，才是最大的竞争力\""]}],"27":[{"type":"t-fangfa","label":"方法路径","title":"九年交接班——我教你\"三三制\"传承法","desc":"茅理翔独创的\"带三年帮三年看三年\"传承模式成为哈佛案例。","viewpoints":["我说，交接班这件事，最忌讳的就是急。我设计了\"带三年帮三年看三年\"的模式——前三年我带着他做，中间三年我在旁边帮他，后三年我只看不做。九年时间，他才能真正成长起来。你急了，他就废了。","有人问我传承有没有什么方法论？我说，最大的方法论就是\"不急\"。中国300万家族企业面临传承，成功率只有30%。为什么？太急了。我用了九年才完成交接班，这九年是最值得的投资。"],"references":["口播选题：九年交接班——我教你的\"三三制\"传承法","方法选题：传承不能急——我的九年心得","商业选题：哈佛案例——方太的交接班为什么成功了？"]}],"28":[{"type":"t-rensheng","label":"人生感悟","title":"66岁从零开始——我的细胞里只有创业二字","desc":"交接班完成后，有人劝茅理翔享受人生。他说：\"我的细胞里只有创业二字。\"","viewpoints":["我说，有人问我66岁了为什么还要创业？我说，因为我的细胞里只有创业二字。我不是为了钱、不是为了名，是因为我看到了中国家族企业传承的困境，我想帮他们。这是我的第六个梦——家业长青梦。","你问我累不累？我说不累。心中有梦想就有太阳，有太阳就有光明，有光明就有能量，有能量就不累了。我66岁开始做学校，16年不拿一分钱，但我比任何人都充实。因为我知道我在做一件有意义的事。"],"references":["口播选题：66岁从零开始——我的细胞里只有创业二字","励志选题：创业就是幸福，创业就是快乐","金句提取：\"心中有梦想就有太阳，有太阳就有光明，有光明就有能量\""]}],"29":[{"type":"t-shangye","label":"商业智慧","title":"从\"富二代\"到\"创二代\"——一个字值多少钱？","desc":"茅理翔在达沃斯论坛提出\"创二代\"概念，一字之改改变了社会对民企二代的整体偏见。","viewpoints":["我说，把\"富二代\"改成\"创二代\"，不是文字游戏，是一场观念革命。\"富\"字让人想到不劳而获，\"创\"字让人想到白手起家。这两个字天差地别。我说，摘掉富的帽子，戴上创的帽子，这一改，就像钱塘江大潮一样，改变了整个社会对民企二代的看法。","有人问我一个字值多少钱？我说，值一个时代的尊重。\"富二代\"让人看不起，\"创二代\"让人肃然起敬。这个字不是我改的，是这个时代需要改。我只是说了出来。"],"references":["口播选题：从\"富二代\"到\"创二代\"——一个字值多少","品牌选题：概念重塑的商业价值——我用一个字改变了偏见","社会选题：创二代运动——一个企业家的社会影响力"]}],"30":[{"type":"t-jiaoyu","label":"教育启示","title":"从\"厂长\"到\"校长\"——我教的不只是传承","desc":"茅理翔讲了上千堂课，从如何交班到如何做企业。","viewpoints":["我说，我讲的上千堂课，没有一课是照本宣科的。每一课都是我用命换来的经验。怎么交班、怎么处理家族矛盾、怎么让二代成长——这些东西书本上没有，只有像我这样真刀真枪干过的人才能讲。","有人问我为什么能从厂长变成校长？我说，因为我讲的东西不是理论，是实战。你听了就能用，用了就有效。教育的本质不是灌输知识，是传递经验。我这辈子最大的财富就是经验，我把它全讲出来，值了。"],"references":["口播选题：从厂长到校长——我教的不只是传承","教育选题：实践型教育的力量——上千堂课背后的故事","方法选题：怎么把经验变成可传授的知识？"]}],"31":[{"type":"t-qinggan","label":"情感共鸣","title":"年轻时不敢牵手，老了天天牵——最浪漫的事","desc":"茅理翔视力衰退后，太太张招娣每天拉着他的手上班、出行。","viewpoints":["我说，我和太太年轻时那个年代，不敢在大街上牵手。现在呢？我眼睛看不到了，她每天牵着我的手。年轻时不敢牵手，老了天天牵。你说这是不是最浪漫的事？我说，真正的浪漫不是送花，是困难时候拉着你的那只手。","有人问我什么是爱情？我说，爱情就是——我看不见了，她就是我的天眼。我走不动了，她就是我的拐杖。我不说话了，她知道我在想什么。这不是我追求来的，是60多年一起扛过来的。爱情不是追来的，是一起扛出来的。"],"references":["口播选题：年轻时不敢牵手，老了天天牵——最浪漫的事","情感选题：中国式爱情——不说爱，但爱了一辈子","金句提取：\"真正的浪漫不是送花，是困难时拉着你的那只手\""]}],"32":[{"type":"t-fangfa","label":"方法路径","title":"我要写十六本书——知识传承的野心","desc":"茅理翔说要写十六本书，把传承的每一个维度都写透。","viewpoints":["我说，十六论不是一本书，是十六本书。为什么要写这么多？因为中国家族企业的传承问题太多了，一本书根本写不完。股权怎么分、二代怎么培养、家族矛盾怎么处理……每一个问题都值得写一本书。","有人说我野心大，十六本书怎么写得完？我说，不是我野心大，是中国家族企业传承太缺理论了。我做了一辈子企业、教了上千堂课，这些都是实战经验，我要把它全写出来，留给后来的人。"],"references":["口播选题：我要写十六本书——不是野心，是使命","方法选题：中国家族企业传承的理论空白——我要填补它","金句提取：\"十六论不是一本书，是十六本书\""]}],"33":[{"type":"t-guandian","label":"创业观点","title":"用企业培养企业家——我的教育实验","desc":"杭湾书院是茅理翔的教育新模式：不是教理论，是在真实的企业环境中培养企业家。","viewpoints":["我说，杭湾书院不是普通的商学院，我们是把学生放在企业里培养。学管理不是坐在教室里听理论，是到工厂里看怎么做、到市场里看怎么卖。实践出真知，这是我办学的核心信念。","有人问我杭湾书院和别的商学院有什么不同？我说，最大不同就是我们用企业培养企业家。你在别的地方学的是怎么分析案例，在我这里学的是怎么做决策。决策只有在真实的压力下才能学会。"],"references":["口播选题：杭湾书院——用企业培养企业家","教育选题：实践出真知——我的教育实验","方法选题：怎么在真实环境中培养企业家？"]}],"34":[{"type":"t-rensheng","label":"人生感悟","title":"80多岁做视频号——什么叫永远年轻？","desc":"茅理翔80多岁开始做自媒体视频号。","viewpoints":["我说，80多岁做视频号，不是赶时髦，是我觉得这个时代有太多东西值得讲。我经历过的事、悟出来的道理，年轻人需要听。自媒体给了我一个新的舞台，让我的声音能传得更远。什么时候都不晚，只要你愿意学。","有人问我80多岁还学什么短视频？我说，学习新东西就是最好的抗衰老药。你不学，脑子就生锈了。我学拍视频、学剪辑、学怎么对着镜头说话。每一次学习，我都觉得自己年轻了几岁。"],"references":["口播选题：80多岁做视频号——什么叫永远年轻","励志选题：学习新东西就是最好的抗衰老药","金句提取：\"什么时候都不晚，只要你愿意学\""]}],"35":[{"type":"t-rensheng","label":"人生感悟","title":"为梦想而奋斗的人生没有句号","desc":"茅理翔的终极梦想：活到100岁、帮助大家成为百年老店。","viewpoints":["我说，我这一辈子做了六个梦，每个梦都实现了。最后一个梦是双百梦——活到100岁，帮大家成为百年老店。有人说这个梦太大了，我说，不大。大梦才值得你用一辈子去追。为梦想而奋斗的人生，没有句号。","你问我83岁了还在拼什么？我说，拼我的第六个梦。心中有梦想就有太阳，有太阳就有光明，有光明就有能量，有能量就不累了。我不是在拼，我是在追梦。追梦不需要力气，追梦本身就会给你力气。"],"references":["口播选题：为梦想而奋斗的人生没有句号","励志选题：六个梦——我一辈子就做了这一件事","金句提取：\"追梦不需要力气，追梦本身就会给你力气\""]}]};
+
+// Process all nodes
+var nodes = document.querySelectorAll('.node');
+nodes.forEach(function(node, idx) {
+  var cards = node.querySelectorAll('.angle-card');
+  var data = ENHANCE_DATA[idx] || {};
+  var newAngles = NEW_ANGLES_DATA[idx] || [];
+
+  // Enhance existing angle-cards
+  cards.forEach(function(card, aIdx) {
+    var header = card.querySelector('.angle-header');
+    var desc = card.querySelector('.angle-desc');
+    if (!header || !desc) return;
+
+    // Add expand arrow
+    if (!header.querySelector('.angle-expand')) {
+      var exp = document.createElement('span');
+      exp.className = 'angle-expand';
+      exp.textContent = '\u25BC \u70B9\u51FB\u5C55\u5F00';
+      header.appendChild(exp);
+    }
+
+    // Add detail block
+    var detail = document.createElement('div');
+    detail.className = 'angle-detail';
+
+    var angleData = data[aIdx];
+    if (angleData) {
+      detail.innerHTML = buildDetailHTML(angleData.viewpoints, angleData.references);
+    } else {
+      var titleEl = header.querySelector('.angle-title');
+      var typeSpan = header.querySelector('.angle-type');
+      var typeText = typeSpan ? typeSpan.textContent.trim() : '';
+      var titleText = titleEl ? titleEl.textContent.trim() : '';
+      var descText = desc.textContent.trim();
+      detail.innerHTML = autoGenerate(typeText, titleText, descText);
+    }
+    card.appendChild(detail);
+  });
+
+  // Add new angles
+  var section = node.querySelector('.angle-section');
+  if (section && newAngles.length > 0) {
+    newAngles.forEach(function(angle) {
+      var newCard = document.createElement('div');
+      newCard.className = 'angle-card';
+
+      var h = document.createElement('div');
+      h.className = 'angle-header';
+      h.innerHTML = '<span class="angle-type ' + angle.type + '">' + angle.label + '</span>' +
+        '<span class="angle-title">' + angle.title + '</span>' +
+        '<span class="angle-expand">\u25BC \u70B9\u51FB\u5C55\u5F00</span>';
+
+      var d = document.createElement('div');
+      d.className = 'angle-desc';
+      d.textContent = angle.desc;
+
+      var detail = document.createElement('div');
+      detail.className = 'angle-detail';
+      if (angle.viewpoints && angle.references) {
+        detail.innerHTML = buildDetailHTML(angle.viewpoints, angle.references);
+      } else {
+        detail.innerHTML = autoGenerate(angle.label, angle.title, angle.desc);
+      }
+
+      newCard.appendChild(h);
+      newCard.appendChild(d);
+      newCard.appendChild(detail);
+      section.appendChild(newCard);
+    });
+
+    // Update count
+    var toggle = node.querySelector('.angle-toggle');
+    if (toggle) {
+      var totalCards = section.querySelectorAll('.angle-card').length;
+      toggle.innerHTML = '<span class="arrow">\u25B6</span> \u9009\u9898\u89D2\u5EA6\uFF08' + totalCards + '\u4E2A\uFF09';
+    }
+  }
+});
+
+function buildDetailHTML(viewpoints, references) {
+  var html = '<div class="vp-block"><div class="vp-label">\u270E \u8305\u8001\u89C2\u70B9</div>';
+  viewpoints.forEach(function(vp) {
+    html += '<div class="vp-card"><div class="vp-text">' + vp + '</div></div>';
+  });
+  html += '</div>';
+  html += '<div class="ref-block"><div class="ref-label">\uD83C\uDFA5 \u9009\u9898\u53C2\u8003</div>';
+  references.forEach(function(ref) {
+    html += '<div class="ref-item">' + ref + '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function autoGenerate(typeText, titleText, descText) {
+  var clean = descText
+    .replace(/适合[^。]*口播[^。]*。/g, '')
+    .replace(/适合[^。]*讨论[^。]*。/g, '')
+    .replace(/引发[^。]*共鸣[^。]*。/g, '')
+    .replace(/金句[^。]*。/g, '')
+    .trim();
+  clean = clean.replace(/茅理翔/g, '我').replace(/茅老/g, '我');
+
+  var vp1 = '我说，' + clean + '。这就是我这辈子最深的感悟。';
+  var vp2 = '你想想看，' + clean + '。道理就这么简单，但做到不容易。';
+
+  if (typeText.indexOf('人生感悟') >= 0) {
+    vp1 = '我说，' + clean + '。这就是我这辈子最深的感悟。';
+    vp2 = '你问我什么最重要？' + clean + '。你们年轻人，一定要记住。';
+  } else if (typeText.indexOf('情感共鸣') >= 0) {
+    vp1 = '说到这里，我总是忍不住。' + clean + '。你们能理解吗？';
+    vp2 = '我有时候在想，' + clean + '。这件事我一辈子都忘不了。';
+  } else if (typeText.indexOf('创业') >= 0 || typeText.indexOf('商业') >= 0) {
+    vp1 = '我说，做企业最要紧的就是这一点——' + clean + '。这是我拿命换来的经验。';
+    vp2 = '有人问我创业最重要的是什么？我说，' + clean + '。你别不信，做过了才知道。';
+  } else if (typeText.indexOf('时代') >= 0) {
+    vp1 = '我说，现在的年轻人面临的问题，我当年也遇到过。' + clean + '。不是要教训谁，是想让你们少走弯路。';
+    vp2 = '你看看现在，' + clean + '。我说，时代变了，但道理没变。';
+  } else if (typeText.indexOf('教育') >= 0) {
+    vp1 = '我常跟年轻人说，' + clean + '。这不是大道理，是我亲身经历过的。';
+    vp2 = '做父母的，我有一个建议——' + clean + '。你不信可以试试。';
+  } else if (typeText.indexOf('方法') >= 0) {
+    vp1 = '我说，方法不在多，在于管用。' + clean + '。这个方法我用了几十年，从没让我失望过。';
+    vp2 = '你问我怎么做？我说很简单——' + clean + '。别想太复杂，做就对了。';
+  }
+
+  var refs = [];
+  refs.push('口播选题：' + titleText);
+  refs.push('系列选题：' + typeText + '专题');
+  refs.push('互动选题：你怎么看？');
+
+  var html = '<div class="vp-block"><div class="vp-label">✎ 茅老观点</div>';
+  html += '<div class="vp-card"><div class="vp-text">' + vp1 + '</div></div>';
+  html += '<div class="vp-card"><div class="vp-text">' + vp2 + '</div></div>';
+  html += '</div>';
+  html += '<div class="ref-block"><div class="ref-label">🎥 选题参考</div>';
+  refs.forEach(function(r) { html += '<div class="ref-item">' + r + '</div>'; });
+  html += '</div>';
+  return html;
+}
+
+// Click to toggle
+document.addEventListener('click', function(e) {
+  var card = e.target.closest('.angle-card');
+  if (!card) return;
+  if (e.target.closest('.angle-detail')) return;
+  card.classList.toggle('open');
+});
+})();
+</script>
+</body>
+</html>
